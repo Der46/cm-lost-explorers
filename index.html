@@ -39,6 +39,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--canopy);color:var(--bone);font-family:var(--font-body);font-size:1rem;line-height:1.6;overflow-x:hidden}
 html[lang="th"] body{line-height:1.75}
+html[lang="ko"] body{word-break:keep-all}
 img,svg{display:block;max-width:100%}
 a{color:var(--amber)}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
@@ -49,24 +50,36 @@ a{color:var(--amber)}
 /* ---------- header ---------- */
 .topbar{position:sticky;top:0;z-index:20;background:rgba(14,33,22,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(242,169,59,.18)}
 .topbar .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--bone);font-family:var(--font-display);font-weight:800;font-size:1.05rem;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:var(--bone);font-family:var(--font-display);font-weight:800;font-size:1.05rem;white-space:nowrap}
 .brand svg{width:34px;height:34px}
 .nav{display:flex;gap:4px;margin-left:auto}
-.nav a{color:var(--bone-dim);text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 12px;border-radius:999px;white-space:nowrap;transition:color .2s,background .2s}
+.nav a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--bone-dim);text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 12px;border-radius:999px;white-space:nowrap;transition:color .2s,background .2s}
 .nav a:hover{color:var(--bone);background:rgba(255,255,255,.06)}
 .lang{position:relative;display:flex;align-items:center}
 .lang svg{position:absolute;left:11px;width:18px;height:18px;pointer-events:none;color:var(--amber)}
 .lang select{appearance:none;-webkit-appearance:none;background:var(--fern);color:var(--bone);border:1px solid var(--fern-line);border-radius:999px;font:700 .92rem/1 var(--font-body);padding:12px 34px 12px 36px;min-height:44px;cursor:pointer}
 .lang::after{content:"";position:absolute;right:14px;width:8px;height:8px;border-right:2px solid var(--bone-dim);border-bottom:2px solid var(--bone-dim);transform:translateY(-2px) rotate(45deg);pointer-events:none}
 .lang select:hover{border-color:var(--amber)}
-@media (max-width:1180px){
-  .topbar .wrap{flex-wrap:wrap;gap:0 12px;padding-top:8px}
-  .lang{margin-left:auto}
-  .nav{order:3;width:100%;margin:4px 0 0;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px}
-  .nav::-webkit-scrollbar{display:none}
-  .nav a{padding:8px 12px;font-size:.88rem;background:rgba(255,255,255,.04)}
+.lang-code{display:none}
+.only-s{display:none}
+@media (max-width:900px){.topbar .wrap{gap:10px}.brand span{display:none}.brand{min-width:44px;min-height:44px}.nav{overflow-x:auto;scrollbar-width:none}.nav a{padding:10px 8px}.nav::-webkit-scrollbar{display:none}}
+/* phones: one row, five tabs plus a compact language button */
+@media (max-width:600px){
+  .only-l{display:none}
+  .only-s{display:inline}
+  .wrap{width:calc(100% - 24px)}
+  .topbar .wrap{min-height:52px;gap:6px}
+  .brand{display:none}
+  .nav{flex:1;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,auto));justify-content:space-between;gap:0;margin:0}
+  .nav a{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 3px;font-size:.84rem;color:var(--bone)}
+  .lang{flex:none;flex-direction:column;justify-content:center;gap:1px;width:46px;height:44px;border:1px solid var(--fern-line);border-radius:12px;background:var(--fern)}
+  .lang svg{position:static}
+  .lang::after{display:none}
+  .lang-code{display:block;font-size:.66rem;font-weight:800;line-height:1.2}
+  .lang select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:1rem;padding:0}
+  .lang:focus-within{outline:3px solid var(--amber);outline-offset:2px}
 }
-@media (max-width:560px){.brand span{display:none}}
+@media (max-width:350px){.nav a{font-size:.74rem;padding:0 1px}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;isolation:isolate;min-height:min(720px,92vh);display:flex;align-items:flex-end}
@@ -92,7 +105,24 @@ a{color:var(--amber)}
 @media (max-width:700px){
   .hero{min-height:auto}
   .hero::after{background:linear-gradient(0deg,var(--canopy) 6%,rgba(14,33,22,.7) 50%,rgba(14,33,22,.15) 100%)}
-  .hero-inner{padding:180px 0 48px}
+  .hero-inner{padding:120px 0 40px}
+}
+html[lang="en"] .hero .en-name{display:none}
+@media (max-width:600px){
+  .hero-inner{padding:20px 0 16px}
+  .title-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+  .hero h1{padding:.1em 0;font-size:1.72rem;line-height:1.25;filter:drop-shadow(0 2px 0 #7a3f0b) drop-shadow(0 4px 0 #3d2006) drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+  html[lang="zh-Hant"] .hero h1{font-size:2.15rem}
+  html[lang="th"] .hero h1,html[lang="vi"] .hero h1{line-height:1.4}
+  .hero .en-name{margin-top:0;font-size:.9rem}
+  .seal{margin-top:0;padding:8px 12px 8px 9px;font-size:.88rem;gap:6px}
+  .seal svg{width:18px;height:18px}
+  .lead{margin-top:10px;font-size:.92rem;line-height:1.55}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+  .stats li{flex-wrap:wrap;justify-content:center;align-content:center;gap:2px 6px;padding:7px 4px;border-radius:var(--radius-md);text-align:center}
+  .stats svg{width:26px;height:26px}
+  .stats b{font-size:1.25rem}
+  .stats span{flex:0 0 100%;font-size:.76rem;line-height:1.3}
 }
 
 /* ---------- sections ---------- */
@@ -102,6 +132,12 @@ section{padding:80px 0;scroll-margin-top:calc(var(--hdr,72px) + 12px)}
 .sec-head h2{margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(1.75rem,4.2vw,2.6rem);line-height:1.15;color:var(--bone)}
 .sec-head p{margin:12px 0 0;color:var(--bone-dim);font-size:1.02rem}
 .alt{background:var(--canopy-2);border-block:1px solid rgba(255,255,255,.04)}
+@media (max-width:600px){
+  section{padding:20px 0 22px;scroll-margin-top:var(--hdr,52px)}
+  .sec-head{margin-bottom:12px}
+  .sec-head h2{font-size:1.35rem;line-height:1.3}
+  .sec-head p{margin-top:3px;font-size:.86rem;line-height:1.5}
+}
 
 /* how */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:0;padding:0;list-style:none;counter-reset:s}
@@ -111,13 +147,18 @@ section{padding:80px 0;scroll-margin-top:calc(var(--hdr,72px) + 12px)}
 .steps h3::before{counter-increment:s;content:counter(s) ". ";color:var(--amber)}
 .steps p{margin:0;color:var(--bone-dim)}
 @media (max-width:760px){
-  #how{padding:32px 0}
-  #how .sec-head{margin-bottom:14px}
   .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .steps li{padding:10px 8px 12px;border-left-width:2px}
   .steps svg{width:34px;height:34px;margin-bottom:6px}
   .steps h3{font-size:.92rem;line-height:1.3;margin-bottom:4px}
-  .steps p{font-size:.76rem;line-height:1.45}
+  .steps p{font-size:.78rem;line-height:1.45}
+}
+@media (max-width:600px){
+  #how{padding:14px 0 16px}
+  #how .sec-head{margin-bottom:8px}
+  .steps li{padding:8px 6px 8px 8px}
+  .steps svg{width:28px;height:28px;margin-bottom:4px}
+  .steps h3{margin-bottom:2px}
 }
 
 /* ---------- prize trail (the hero moment) ---------- */
@@ -145,20 +186,29 @@ section{padding:80px 0;scroll-margin-top:calc(var(--hdr,72px) + 12px)}
 .prize-txt{display:flex;flex-direction:column;align-items:flex-start}
 .prize.grand{background:linear-gradient(160deg,#FFF1C4,#F2C766);}
 .prize.grand h3{color:#7a3a05}
-@media (max-width:980px){.prizes{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){
-  .trail-panel{padding:18px 14px}
-  .prizes{grid-template-columns:1fr;gap:12px}
-  .prize{display:grid;grid-template-columns:96px 1fr;grid-template-areas:"art top" "art txt";column-gap:12px;align-items:center}
-  .prize-top{grid-area:top}
-  .prize-art{grid-area:art;height:84px;margin:0}
-  .prize-txt{grid-area:txt}
+@media (max-width:700px){.prizes{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){
+  .trail-panel{padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+  .bar{margin:16px 12px 0 2px;height:18px}
   .bar-mark{width:24px;height:24px;border-width:2px}
-  .bar-mark span{font-size:.62rem}
+  .bar-mark span{font-size:.7rem}
+  .prizes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+  .prize{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-areas:"art txt" "top top";gap:4px 7px;align-items:center;padding:8px 7px}
+  .prize-art{grid-area:art;height:46px;margin:0}
+  .prize-art svg{width:100%}
+  .prize-txt{grid-area:txt}
+  .prize h3{font-size:.9rem}
+  .prize p{margin:0;font-size:.78rem;line-height:1.35}
+  .prize-top{grid-area:top;align-self:end;padding-top:4px;border-top:1px dashed rgba(43,28,13,.22)}
+  .lvl{position:absolute;left:5px;top:5px;width:22px;height:22px;font-size:.78rem}
+  .cost{width:100%;font-size:.8rem}
+  .cost svg{width:16px;height:16px}
+  .cost > span{flex:1;display:flex;justify-content:space-between;align-items:baseline;gap:6px;text-align:left}
+  .cost small{font-size:.75rem}
 }
 
 /* ---------- dinos ---------- */
-.dinos{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin:0;padding:0;list-style:none}
+.dinos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(10,auto);grid-auto-flow:column;gap:0 48px;margin:0;padding:0;list-style:none}
 .dino{display:grid;grid-template-columns:max-content minmax(40px,1fr) max-content;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}
 .dino-name{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.95rem;color:var(--bone);white-space:nowrap}
 .dino-name svg{width:30px;height:22px;color:var(--moss);flex:none}
@@ -170,8 +220,18 @@ section{padding:80px 0;scroll-margin-top:calc(var(--hdr,72px) + 12px)}
 .dino-val small{font-weight:700;color:var(--bone-dim);font-size:.75rem;margin-left:3px}
 .dino-total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-top:22px;padding:18px 20px;border-radius:var(--radius-md);background:var(--fern);border:1px solid var(--fern-line)}
 .dino-total b{font-family:var(--font-display);font-size:1.8rem;color:var(--amber);font-variant-numeric:tabular-nums}
-@media (max-width:860px){.dinos{grid-template-columns:1fr}}
-@media (max-width:420px){.dino{gap:8px}.dino-name{font-size:.88rem}.dino-name svg{width:24px}}
+@media (max-width:860px){.dinos{column-gap:24px}.dino{gap:8px}}
+@media (max-width:600px){
+  .dinos{column-gap:16px}
+  .dino{grid-template-columns:20px minmax(20px,1fr) max-content;gap:6px;padding:4px 0}
+  .dino-name{justify-content:center;font-size:.82rem}
+  .dino-name svg,.dino-val small{display:none}
+  .dino.hard .dino-name{color:#fff;background:var(--lava);border-radius:6px}
+  .dino-bar{height:8px}
+  .dino-val{font-size:.86rem}
+  .dino-total{margin-top:10px;padding:8px 14px;align-items:center}
+  .dino-total b{font-size:1.3rem;line-height:1.3}
+}
 
 /* ---------- plan ---------- */
 .plan{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
@@ -185,8 +245,22 @@ section{padding:80px 0;scroll-margin-top:calc(var(--hdr,72px) + 12px)}
 .per div{background:#0f2b1c;border-radius:var(--radius-md);padding:14px}
 .per span{display:block;color:var(--bone-dim);font-weight:700;font-size:.9rem}
 .per b{display:block;margin-top:4px;font-family:var(--font-display);font-size:1.6rem;line-height:1.1;color:var(--bone);font-variant-numeric:tabular-nums}
-@media (max-width:860px){.plan{grid-template-columns:1fr}}
-@media (max-width:400px){.per{grid-template-columns:1fr}}
+@media (max-width:860px){.plan-card{padding:18px}.per{gap:10px}.per b{font-size:1.3rem}}
+@media (max-width:600px){
+  .plan{grid-template-columns:minmax(0,1fr);gap:8px}
+  .plan-card{padding:10px 14px;border-radius:var(--radius-md)}
+  .plan-card:first-child{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 10px}
+  .plan-card h3{margin:0;font-size:.86rem}
+  .big{font-size:1.5rem;line-height:1.3}
+  .big small{font-size:.55em;margin-left:4px}
+  .rate{width:100%;gap:8px;margin-top:6px;padding-top:6px;font-size:.88rem}
+  .rate svg{width:20px;height:24px}
+  .plan-card:last-child{padding:0;background:none;border:0}
+  .per{gap:8px}
+  .per div{display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px;background:var(--fern);border:1px solid var(--amber)}
+  .per span{font-size:.8rem;line-height:1.35}
+  .per b{margin-top:2px;font-size:1.28rem;color:var(--amber)}
+}
 /* ---------- bets ---------- */
 .seqs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .seq{background:var(--parchment);color:var(--ink);border-radius:var(--radius-lg);padding:22px;box-shadow:0 2px 0 var(--parchment-2),0 14px 28px rgba(0,0,0,.25)}
@@ -203,7 +277,37 @@ section{padding:80px 0;scroll-margin-top:calc(var(--hdr,72px) + 12px)}
 .loop{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px;border-radius:var(--radius-md);background:#3a2410;color:#FFEFC9;font-weight:700}
 .loop svg{width:26px;height:26px;flex:none;color:var(--amber);margin-top:2px}
 .loop small{display:block;color:#E3C893;font-weight:600}
-@media (max-width:860px){.seqs{grid-template-columns:1fr}}
+@media (max-width:860px){.seqs{gap:14px}.seq{padding:18px}}
+@media (max-width:600px){
+  .seqs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .seq{display:flex;flex-direction:column;padding:10px;border-radius:var(--radius-md)}
+  .seq-head{margin-bottom:4px}
+  .seq-head svg{display:none}
+  .seq h3{font-size:1.05rem}
+  .seq-head p{margin:0;font-size:.8rem;line-height:1.35}
+  .seq li{grid-template-columns:auto minmax(0,1fr) auto;gap:6px;padding:5px 0}
+  .seq li span,.seq li b{font-size:.84rem}
+  .seq li .mult{min-width:36px;height:26px;padding:0 4px;font-size:.84rem}
+  .seq li b.only-s{display:flex;align-items:center;gap:3px}
+  .seq li b svg{width:14px;height:14px}
+  .warm{margin:6px 0 8px;font-size:.78rem;line-height:1.35}
+  .loop{display:block;margin-top:auto;padding:8px 10px;border-radius:10px;font-size:.82rem;line-height:1.45}
+  .loop svg{float:left;width:16px;height:16px;margin:2px 5px 0 0}
+  .loop small{margin-top:2px;font-size:.76rem}
+}
+@media (max-width:350px){
+  .cost{font-size:.74rem}
+  .cost svg{width:13px;height:13px}
+  .cost small{font-size:.7rem;white-space:nowrap}
+  .cost > span{gap:3px}
+  .per div{padding:8px 10px}
+  .per b{font-size:1.1rem;white-space:nowrap}
+  .seq{padding:8px}
+  .seq li{gap:4px}
+  .seq li span,.seq li b{font-size:.78rem}
+  .seq li .mult{min-width:31px;padding:0 2px;font-size:.78rem}
+  .seq li b.only-s{gap:1px}
+}
 
 /* ---------- schedule ---------- */
 .tz{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 12px;border-radius:999px;background:var(--fern);border:1px solid var(--fern-line);font-weight:700;font-size:.9rem;color:var(--bone)}
@@ -238,43 +342,58 @@ section{padding:80px 0;scroll-margin-top:calc(var(--hdr,72px) + 12px)}
 .note svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--moss)}
 @media (max-width:400px){.days{grid-template-columns:1fr}.ev{grid-template-columns:50px 1fr;gap:10px}}
 
+/* tablets and landscape phones: let the day cards flow down two columns instead of leaving gaps */
+@media (min-width:601px) and (max-width:900px){
+  .days{display:block;columns:2;column-gap:14px}
+  .day{break-inside:avoid;margin-bottom:14px;padding:14px 14px 6px}
+  .ev{padding:8px 0}
+}
+@media (min-width:601px) and (max-height:500px){
+  section{padding:24px 0}
+  .sec-head{margin-bottom:16px}
+  .hero{min-height:0}
+  .hero-inner{padding:24px 0}
+  .stats{margin-top:16px}
+}
+
 /* ---------- schedule: compact one-screen view on phones ---------- */
 @media (max-width:600px){
-  #schedule{padding:8px 0 20px;scroll-margin-top:var(--hdr,104px)}
+  #schedule{padding:6px 0 14px}
   .sched-box{overflow:hidden}
   .sched-fit{transform-origin:0 0}
-  #schedule .sec-head{margin-bottom:8px}
-  #schedule .sec-head h2{font-size:1.4rem}
+  #schedule .sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin-bottom:6px}
+  #schedule .sec-head h2{font-size:1.25rem}
   #schedule .sec-head p{display:none}
-  #schedule .tz{margin-top:4px;padding:2px 9px;font-size:.74rem;gap:5px}
+  #schedule .tz{margin:0;padding:1px 9px;font-size:.76rem;gap:5px}
   #schedule .tz svg{width:13px;height:13px}
-  #schedule .tz-src{margin-top:3px;font-size:.7rem;line-height:1.4}
-  .tips{margin:0 0 8px;padding:8px 10px}
-  .tips h3{margin:0 0 4px;font-size:.95rem;gap:6px}
-  .tips h3 svg{width:18px;height:18px}
-  .tips ul{gap:3px}
-  .tips li{gap:8px;padding:3px 6px;font-size:.78rem;line-height:1.4;align-items:center}
-  .tip-ico,.tip-ico svg{width:22px;height:22px}
+  #schedule .tz-src{margin:0;font-size:.72rem;line-height:1.45}
+  #schedule .tz-src:empty{display:none}
+  .tips{margin:0 0 6px;padding:5px 8px;border-radius:var(--radius-md)}
+  .tips h3{margin:0;font-size:.92rem;gap:6px}
+  .tips h3 svg{width:17px;height:17px}
+  .tips ul{gap:0}
+  .tips li{gap:8px;padding:1px 0;background:none;font-size:.77rem;line-height:1.35;align-items:center}
+  .tip-ico,.tip-ico svg{width:20px;height:20px}
   .tip-ico i{width:12px;height:12px;right:-3px;bottom:-3px;border-width:1.5px}
   .tip-ico i::before,.tip-ico i::after{width:6px;height:1.5px;margin:-.75px 0 0 -3px}
   .days{grid-template-columns:1fr;gap:0;border:1px solid var(--fern-line);border-radius:var(--radius-md);overflow:hidden}
-  .day{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 8px;padding:5px 8px;border:0;border-top:1px solid var(--fern-line);border-radius:0}
+  .day{display:grid;grid-template-columns:42px minmax(0,1fr);gap:0 6px;padding:3px 6px 3px 8px;border:0;border-top:1px solid var(--fern-line);border-radius:0}
   .day:first-child{border-top:0}
   .day.today{box-shadow:inset 3px 0 0 var(--amber);border-color:var(--fern-line);background:#21503a}
-  .day h3{grid-column:1;grid-row:1 / span 8;align-self:center;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;margin:0;font-size:.82rem;line-height:1.3}
+  .day h3{grid-column:1;grid-row:1 / span 8;align-self:center;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;margin:0;font-size:.84rem;line-height:1.25}
   .day > .ev{grid-column:2}
-  .day h3 em{font-size:.6rem;padding:1px 6px}
-  .ev{grid-template-columns:38px minmax(0,1fr);gap:6px;padding:2px 0;border-top:0}
-  .ev time{font-size:.8rem;line-height:1.55}
-  .ev > div{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
-  .ev h4{font-size:.8rem;line-height:1.55}
-  .tags{margin:0;gap:3px}
-  .tag{gap:3px;padding:0 6px 0 2px;font-size:.68rem;line-height:1.5}
+  .day h3 em{font-size:.66rem;line-height:1.3;padding:1px 5px}
+  .ev{grid-template-columns:37px minmax(0,1fr);gap:5px;padding:1px 0;border-top:0}
+  .ev time{font-size:.84rem;line-height:1.5}
+  .ev > div{display:flex;flex-wrap:wrap;align-items:center;gap:0 5px}
+  .ev h4{font-size:.84rem;line-height:1.5}
+  .tags{margin:0;gap:2px 3px}
+  .tag{gap:2px;padding:0 6px 0 2px;font-size:.74rem;line-height:1.4}
   .tag.txt{padding-left:6px}
-  .tag svg{width:12px;height:12px}
-  .note{flex-basis:100%;margin:1px 0 0;padding:1px 6px;gap:4px;font-size:.68rem;line-height:1.5}
-  .note svg{width:11px;height:11px;margin-top:2px}
-  .motto{margin-top:8px;font-size:.95rem}
+  .tag svg{width:13px;height:13px}
+  .note{flex-basis:100%;margin:0 0 1px;padding:0 6px;gap:4px;border-radius:6px;font-size:.74rem;line-height:1.4}
+  .note svg{width:12px;height:12px;margin-top:2px}
+  .motto{margin-top:5px;font-size:.92rem;line-height:1.3}
 }
 
 /* ---------- footer ---------- */
@@ -282,6 +401,12 @@ footer{padding:44px 0 56px;border-top:1px solid rgba(242,169,59,.18);background:
 footer svg{width:64px;height:48px;margin:0 auto 10px;color:var(--fern-line)}
 footer p{margin:4px 0;color:var(--bone-dim);font-size:.9rem}
 footer .copy{font-family:var(--font-display);font-weight:800;color:var(--bone);font-size:1.05rem}
+@media (max-width:600px){
+  footer{padding:14px 0 calc(18px + env(safe-area-inset-bottom))}
+  footer svg{display:none}
+  footer p{margin:0 12px;font-size:.8rem}
+  footer .copy{font-size:.95rem}
+}
 .mk-link{font:inherit;font-weight:800;color:var(--amber);background:none;border:0;min-width:44px;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}
 .mk-link:hover{color:var(--bone)}
 
@@ -496,12 +621,13 @@ footer .copy{font-family:var(--font-display);font-weight:800;color:var(--bone);f
     <nav class="nav" aria-label="Sections">
       <a href="#schedule" data-i18n="navSchedule">時間表</a>
       <a href="#prizes" data-i18n="navPrizes">獎勵</a>
-      <a href="#dinos" data-i18n="navDinos">恐龍血量</a>
-      <a href="#plan" data-i18n="navPlan">全隊估算</a>
-      <a href="#bets" data-i18n="navBets">下注順序</a>
+      <a href="#plan" data-i18n="navPlan">估算</a>
+      <a href="#bets" data-i18n="navBets">下注</a>
+      <a href="#dinos" data-i18n="navDinos">血量</a>
     </nav>
     <div class="lang">
       <svg aria-hidden="true"><use href="#i-globe"/></svg>
+      <span class="lang-code" id="langCode" aria-hidden="true">中文</span>
       <label for="langSel" class="sr-only" data-i18n="langLabel">語言</label>
       <select id="langSel">
         <option value="zh-Hant">中文</option>
@@ -626,17 +752,8 @@ footer .copy{font-family:var(--font-display);font-weight:800;color:var(--bone);f
     </div>
   </section>
 
-  <!-- ================= DINOS ================= -->
-  <section id="dinos" class="alt">
-    <div class="wrap">
-      <div class="sec-head"><h2 data-i18n="dinoTitle"></h2><p data-i18n="dinoDesc"></p></div>
-      <ol class="dinos" id="dinoList"></ol>
-      <div class="dino-total"><span data-i18n="dinoTotal"></span><b id="dinoTotal"></b></div>
-    </div>
-  </section>
-
   <!-- ================= PLAN ================= -->
-  <section id="plan">
+  <section id="plan" class="alt">
     <div class="wrap">
       <div class="sec-head"><h2 data-i18n="planTitle"></h2><p data-i18n="planDesc"></p></div>
       <div class="plan">
@@ -656,10 +773,19 @@ footer .copy{font-family:var(--font-display);font-weight:800;color:var(--bone);f
   </section>
 
   <!-- ================= BETS ================= -->
-  <section id="bets" class="alt">
+  <section id="bets">
     <div class="wrap">
       <div class="sec-head"><h2 data-i18n="betTitle"></h2><p data-i18n="betDesc"></p></div>
       <div class="seqs" id="seqs"></div>
+    </div>
+  </section>
+
+  <!-- ================= DINOS ================= -->
+  <section id="dinos" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-i18n="dinoTitle"></h2><p data-i18n="dinoDesc"></p></div>
+      <ol class="dinos" id="dinoList"></ol>
+      <div class="dino-total"><span data-i18n="dinoTotal"></span><b id="dinoTotal"></b></div>
     </div>
   </section>
 
@@ -736,24 +862,24 @@ var SCHEDULE=[
 var I18N={
 "zh-Hant":{
  title:"失落探險隊",langLabel:"語言",
- navPrizes:"獎勵",navDinos:"恐龍血量",navPlan:"全隊估算",navBets:"下注順序",navSchedule:"時間表",
- lead:"Coin Master 限時活動。收集魔藥攻擊恐龍，每擊倒一隻就得到一面旗，集滿 20 面旗拿下 80K 旋轉主獎。",
+ navPrizes:"獎勵",navDinos:"血量",navPlan:"估算",navBets:"下注",navSchedule:"時間表",
+ lead:"Coin Master 限時活動：收集魔藥攻擊恐龍，每擊倒一隻得一面旗，集滿 20 面拿下 80K 旋轉主獎。",
  statDinos:"隻恐龍",statFlags:"面旗幟",statSpins:"主獎旋轉",
  howTitle:"活動怎麼玩",
- s1t:"收集魔藥",s1d:"從通行證、競賽與各種限時活動取得魔藥。",
- s2t:"攻擊恐龍",s2d:"用魔藥下注攻擊，把恐龍的血量打到零。",
- s3t:"推進獎勵條",s3d:"每擊倒一隻恐龍得一面旗，旗幟推進主活動獎勵條。",
- prizeTitle:"主活動獎勵條",prizeDesc:"共 8 個關卡，集滿 20 面旗即可拿到全部獎勵。每擊倒一隻恐龍得一面旗。",
+ s1t:"收集魔藥",s1d:"從通行證、競賽與限時活動取得。",
+ s2t:"攻擊恐龍",s2d:"用魔藥下注，把血量打到零。",
+ s3t:"推進獎勵條",s3d:"每擊倒一隻得一面旗，推進獎勵條。",
+ prizeTitle:"主活動獎勵條",prizeDesc:"共 8 關，集滿 20 面旗即可拿到全部獎勵。",
  sliderLabel:"已擊倒恐龍",flags:"旗幟 {f} / 20",hpSoFar:"累計傷害 {hp} 點",unlocked:"已解鎖 {u} / 8 項獎勵",
  level:"第 {n} 關",flagCost:"{c} 面旗",cum:"累計 {t}",lockedA:"未解鎖",unlockedA:"已解鎖",
  spins:"旋轉",tokens:"代幣",
  pGreen:"綠色寶箱",pToken:"代幣",pSpins:"旋轉",pMystery:"問號寶箱",pMysteryD:"隨機獎勵",pPurple:"紫色寶箱",pBox:"中型代幣盒",pRed:"紅色寶箱",pGrand:"主獎",
- dinoTitle:"恐龍血量表",dinoDesc:"每隻恐龍需要打掉的點數（2026 年 9 月資料）。血量不是逐隻遞增，第 12、19、20 隻特別硬。",dino:"恐龍 {n}",pts:"點",dinoTotal:"20 隻恐龍合計",
- planTitle:"全隊估算",planDesc:"打完 20 隻恐龍拿到 80K 旋轉，全隊總共要打出的傷害，平均分給每位隊員。",
+ dinoTitle:"恐龍血量表",dinoDesc:"擊倒每隻所需點數（2026 年 9 月資料）。血量並非逐隻遞增，第 12、19、20 隻特別硬。",dino:"恐龍 {n}",pts:"點",dinoTotal:"20 隻恐龍合計",
+ planTitle:"全隊估算",planDesc:"全隊打完 20 隻恐龍、拿到 80K 旋轉所需的傷害，平均分給每人。",
  totalHp:"20 隻恐龍總血量",rate:"{a} 魔藥 ≈ {b}–{c} 點",teamSize:"隊伍人數",perPts:"每人需打出",perElx:"每人約需魔藥",
- betTitle:"打恐龍下注順序",betDesc:"社群整理的兩套下注節奏：先用小注暖身，再用固定大注打到主獎後重來。依手上的魔藥數量選擇。",
- seq:"順序 {n}",minElx:"至少準備 {n} 魔藥",row:"下注 ×{b}，連續 {x} 次",elx:"{e} 魔藥",warm:"暖身共 {e} 魔藥",
- loop:"改用 ×{b} 一直打到主獎（{p} 點），然後從頭再來",perSpin:"每次 {e} 魔藥",
+ betTitle:"打恐龍下注順序",betDesc:"先用小注暖身，再用固定大注打到主獎，然後重來。依手上的魔藥數量選一套。",
+ seq:"順序 {n}",minElx:"至少 {n} 魔藥",row:"連續 {x} 次",elx:"{e} 魔藥",warm:"暖身共 {e} 魔藥",
+ loop:"改用 ×{b} 打到主獎（{p} 點），再從頭開始",perSpin:"每次 {e} 魔藥",
  schedTitle:"每週活動時間表",schedDesc:"失落探險隊期間每週固定輪替的活動，先看好時間再囤魔藥與旋轉。",tz:"時間為台灣時間（UTC+8）",
  days:["星期一","星期二","星期三","星期四","星期五","星期六","星期日"],nextMon:"下週一",today:"今天",
  ev:{elixirPass:"魔藥通行證",rapidRush:"激流狂潮",twinFlames:"雙生火焰",taskKnockout:"任務擊倒",pickFour:"任選四項",coinRace:"金幣比賽",potionRace:"藥水競賽",shinyTrio:"閃亮三重奏",lightningPass:"閃電通行證",wheelOfFate:"命運輪盤",normalRace:"正常競賽",adventureRush:"探險狂潮(可洗)",warriorArena:"勇士競技場"},
@@ -764,226 +890,226 @@ var I18N={
 },
 "en":{
  title:"Lost Explorers",langLabel:"Language",
- navPrizes:"Prizes",navDinos:"Dinosaur HP",navPlan:"Team plan",navBets:"Bet sequence",navSchedule:"Schedule",
- lead:"A limited-time Coin Master event. Collect elixirs to attack dinosaurs. Every dinosaur you defeat earns one flag, and 20 flags unlock the 80K-spin grand prize.",
+ navPrizes:"Prizes",navDinos:"HP",navPlan:"Plan",navBets:"Bets",navSchedule:"Schedule",
+ lead:"A limited-time Coin Master event. Attack dinosaurs with elixirs: each one defeated earns a flag, and 20 flags win the 80K-spin grand prize.",
  statDinos:"dinosaurs",statFlags:"flags",statSpins:"grand-prize spins",
  howTitle:"How it works",
- s1t:"Collect elixirs",s1d:"Get elixirs from passes, races and other limited-time events.",
- s2t:"Attack dinosaurs",s2d:"Spend elixirs on bets to bring each dinosaur's HP to zero.",
- s3t:"Fill the prize bar",s3d:"Each defeated dinosaur gives one flag, and flags move you along the main prize bar.",
- prizeTitle:"Main event prize bar",prizeDesc:"8 levels and 20 flags in total. Each defeated dinosaur gives one flag.",
+ s1t:"Collect elixirs",s1d:"From passes, races and limited-time events.",
+ s2t:"Attack dinosaurs",s2d:"Bet elixirs to bring its HP to zero.",
+ s3t:"Fill the prize bar",s3d:"Each dinosaur defeated earns a flag to move ahead.",
+ prizeTitle:"Main event prize bar",prizeDesc:"8 levels. Collect 20 flags to win every prize.",
  sliderLabel:"Dinosaurs defeated",flags:"Flags {f} / 20",hpSoFar:"{hp} damage points",unlocked:"{u} of 8 prizes unlocked",
  level:"Level {n}",flagCost:"{c} flags",cum:"{t} total",lockedA:"Locked",unlockedA:"Unlocked",
  spins:"spins",tokens:"tokens",
  pGreen:"Green chest",pToken:"Token",pSpins:"Spins",pMystery:"Mystery chest",pMysteryD:"Random reward",pPurple:"Purple chest",pBox:"Medium token box",pRed:"Red chest",pGrand:"Grand prize",
- dinoTitle:"Dinosaur HP",dinoDesc:"Points needed to defeat each dinosaur (September 2026 data). HP doesn't rise steadily; dinosaurs 12, 19 and 20 are the toughest.",dino:"Dinosaur {n}",pts:"pts",dinoTotal:"All 20 dinosaurs combined",
- planTitle:"Team estimate",planDesc:"The total damage your team needs to clear all 20 dinosaurs and claim 80K spins, split evenly between players.",
- totalHp:"Total HP of all 20 dinosaurs",rate:"{a} elixirs ≈ {b}–{c} points",teamSize:"Team size",perPts:"Points per player",perElx:"Elixirs per player (approx.)",
- betTitle:"Bet sequence for dinosaurs",betDesc:"Two community-tested rhythms: warm up with small bets, then hold a fixed big bet until the main prize and start over. Pick one based on how many elixirs you have.",
- seq:"Sequence {n}",minElx:"Have at least {n} elixirs",row:"Bet ×{b}, {x} times",elx:"{e} elixirs",warm:"Warm-up total: {e} elixirs",
- loop:"Switch to ×{b} until the main prize ({p} points), then restart",perSpin:"{e} elixirs each",
- schedTitle:"Weekly event schedule",schedDesc:"Events that rotate every week during Lost Explorers. Check the times before you save up elixirs and spins.",tz:"Times are Taiwan time (UTC+8)",
+ dinoTitle:"Dinosaur HP",dinoDesc:"Points to defeat each one (September 2026 data). HP doesn't rise in order: 12, 19 and 20 are the toughest.",dino:"Dinosaur {n}",pts:"pts",dinoTotal:"All 20 dinosaurs",
+ planTitle:"Team estimate",planDesc:"Damage needed to clear all 20 dinosaurs and win 80K spins, split evenly across the team.",
+ totalHp:"Total HP, 20 dinosaurs",rate:"{a} elixirs ≈ {b}–{c} points",teamSize:"Team size",perPts:"Points per player",perElx:"Elixirs per player (est.)",
+ betTitle:"Bet sequence",betDesc:"Warm up with small bets, hold one big bet until the main prize, then start over. Choose by how many elixirs you have.",
+ seq:"Sequence {n}",minElx:"At least {n} elixirs",row:"{x} times",elx:"{e} elixirs",warm:"Warm-up: {e} elixirs",
+ loop:"Then ×{b} until the main prize ({p} points), and start over",perSpin:"{e} elixirs each",
+ schedTitle:"Weekly schedule",schedDesc:"Events that rotate every week during Lost Explorers. Check the times before you save up elixirs and spins.",tz:"Times are Taiwan time (UTC+8)",
  days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],nextMon:"Next Monday",today:"Today",
  ev:{elixirPass:"Elixir Pass",rapidRush:"Rapid Rush",twinFlames:"Twin Flames",taskKnockout:"Mission Knockout",pickFour:"Pick Any Four",coinRace:"Coin Race",potionRace:"Potion Race",shinyTrio:"Shiny Trio",lightningPass:"Lightning Pass",wheelOfFate:"Wheel of Fate",normalRace:"Regular Race",adventureRush:"Adventure Rush (repeatable)",warriorArena:"Warrior Arena"},
  attack:"Attack",raid:"Raid",elixir:"Elixirs",daysN:"{n} days",missions:"{n} missions",goldHammer:"Golden hammer",totalN:"{n} total",stages:"{n} stages",
- freeUnlockCarry:"Free unlock; carries over to Friday's Elixir Pass",loginCountdown:"12-hour countdown after login",collectElixir:"Collect elixirs",collectPieces:"Collect pieces from the Elixir Pass",
- freeUnlockNote:"Remember to tap \"Free unlock\" on the Elixir Pass",normalToPotion:"Regular races switch to Potion Races",potionToNormal:"Potion Races switch back to regular races",potionTrack:"Potion track final prize",
+ freeUnlockCarry:"Free unlock, carries into Friday's Elixir Pass",loginCountdown:"12 h timer from login",collectElixir:"Collect elixirs",collectPieces:"Collect Elixir Pass pieces",
+ freeUnlockNote:"Tap \"Free unlock\" on the Elixir Pass",normalToPotion:"Replaces Regular Race",potionToNormal:"Back from Potion Race",potionTrack:"Final potion prize",
  srcNote:"Compiled from community guides. In-game values take precedence."
 },
 "vi":{
  title:"Nhà Thám Hiểm Thất Lạc",langLabel:"Ngôn ngữ",
- navPrizes:"Phần thưởng",navDinos:"Máu khủng long",navPlan:"Kế hoạch đội",navBets:"Thứ tự cược",navSchedule:"Lịch",
- lead:"Sự kiện giới hạn thời gian của Coin Master. Thu thập thuốc tiên để tấn công khủng long. Mỗi con bị hạ gục cho bạn một lá cờ, đủ 20 lá cờ sẽ mở giải chính 80K lượt quay.",
+ navPrizes:"Thưởng",navDinos:"Máu",navPlan:"Đội",navBets:"Cược",navSchedule:"Lịch",
+ lead:"Sự kiện giới hạn của Coin Master: dùng thuốc tiên đánh khủng long, mỗi con bị hạ cho một lá cờ, đủ 20 lá nhận giải chính 80K lượt quay.",
  statDinos:"khủng long",statFlags:"lá cờ",statSpins:"lượt quay giải chính",
  howTitle:"Cách chơi",
- s1t:"Thu thập thuốc tiên",s1d:"Nhận thuốc tiên từ thẻ thông hành, cuộc đua và các sự kiện giới hạn.",
- s2t:"Tấn công khủng long",s2d:"Dùng thuốc tiên để đặt cược, đánh máu khủng long về 0.",
- s3t:"Lấp đầy thanh thưởng",s3d:"Mỗi con khủng long bị hạ gục cho một lá cờ, giúp bạn tiến trên thanh phần thưởng chính.",
- prizeTitle:"Thanh phần thưởng sự kiện chính",prizeDesc:"8 cấp, tổng cộng 20 lá cờ. Mỗi con khủng long bị hạ cho một lá cờ.",
+ s1t:"Gom thuốc tiên",s1d:"Từ các thẻ, cuộc đua và sự kiện giới hạn.",
+ s2t:"Đánh khủng long",s2d:"Cược thuốc tiên để đưa máu về 0.",
+ s3t:"Đẩy thanh thưởng",s3d:"Mỗi con bị hạ cho một lá cờ để tiến lên.",
+ prizeTitle:"Thanh thưởng chính",prizeDesc:"8 cấp, đủ 20 lá cờ nhận toàn bộ phần thưởng.",
  sliderLabel:"Khủng long đã hạ",flags:"Cờ {f} / 20",hpSoFar:"Cần {hp} điểm sát thương",unlocked:"Đã mở {u}/8 phần thưởng",
  level:"Cấp {n}",flagCost:"{c} cờ",cum:"Tổng {t}",lockedA:"Chưa mở",unlockedA:"Đã mở",
  spins:"lượt quay",tokens:"token",
- pGreen:"Rương xanh lá",pToken:"Token",pSpins:"Lượt quay",pMystery:"Rương bí ẩn",pMysteryD:"Phần thưởng ngẫu nhiên",pPurple:"Rương tím",pBox:"Hộp token vừa",pRed:"Rương đỏ",pGrand:"Giải chính",
- dinoTitle:"Máu khủng long",dinoDesc:"Số điểm cần để hạ từng con (dữ liệu tháng 9/2026). Máu không tăng đều; con số 12, 19 và 20 trâu nhất.",dino:"Khủng long {n}",pts:"điểm",dinoTotal:"Tổng 20 con khủng long",
- planTitle:"Ước tính cho đội",planDesc:"Tổng sát thương cả đội cần để hạ đủ 20 con khủng long và nhận 80K lượt quay, chia đều cho mỗi người.",
- totalHp:"Tổng máu 20 con khủng long",rate:"{a} thuốc tiên ≈ {b}–{c} điểm",teamSize:"Số người trong đội",perPts:"Điểm mỗi người",perElx:"Thuốc tiên mỗi người (ước tính)",
- betTitle:"Thứ tự cược đánh khủng long",betDesc:"Hai nhịp cược được cộng đồng tổng hợp: khởi động bằng cược nhỏ, sau đó giữ mức cược lớn cố định đến giải chính rồi làm lại. Chọn theo số thuốc tiên bạn có.",
- seq:"Thứ tự {n}",minElx:"Cần ít nhất {n} thuốc tiên",row:"Cược ×{b}, {x} lần",elx:"{e} thuốc tiên",warm:"Khởi động: {e} thuốc tiên",
- loop:"Chuyển sang ×{b} đến khi trúng giải chính ({p} điểm), rồi bắt đầu lại",perSpin:"{e} thuốc tiên mỗi lần",
- schedTitle:"Lịch sự kiện hằng tuần",schedDesc:"Các sự kiện luân phiên hằng tuần trong Nhà Thám Hiểm Thất Lạc. Xem giờ trước khi tích thuốc tiên và lượt quay.",tz:"Giờ Đài Loan (UTC+8)",
+ pGreen:"Rương xanh lá",pToken:"Token",pSpins:"Lượt quay",pMystery:"Rương bí ẩn",pMysteryD:"Ngẫu nhiên",pPurple:"Rương tím",pBox:"Hộp token vừa",pRed:"Rương đỏ",pGrand:"Giải chính",
+ dinoTitle:"Máu khủng long",dinoDesc:"Điểm cần để hạ từng con (dữ liệu tháng 9/2026). Máu không tăng đều: con 12, 19 và 20 trâu nhất.",dino:"Khủng long {n}",pts:"điểm",dinoTotal:"Tổng 20 con",
+ planTitle:"Ước tính cho đội",planDesc:"Sát thương cả đội cần để hạ 20 con và nhận 80K lượt quay, chia đều cho mỗi người.",
+ totalHp:"Tổng máu 20 con",rate:"{a} thuốc tiên ≈ {b}–{c} điểm",teamSize:"Số người trong đội",perPts:"Điểm mỗi người",perElx:"Thuốc tiên/người (ước tính)",
+ betTitle:"Thứ tự cược",betDesc:"Khởi động bằng cược nhỏ, giữ mức cược lớn đến giải chính rồi làm lại. Chọn theo số thuốc tiên bạn có.",
+ seq:"Thứ tự {n}",minElx:"Ít nhất {n} thuốc tiên",row:"{x} lần",elx:"{e} thuốc tiên",warm:"Khởi động: {e} thuốc tiên",
+ loop:"Chuyển sang ×{b} đến giải chính ({p} điểm), rồi làm lại",perSpin:"{e} thuốc tiên mỗi lần",
+ schedTitle:"Lịch hằng tuần",schedDesc:"Các sự kiện luân phiên hằng tuần trong Nhà Thám Hiểm Thất Lạc. Xem giờ trước khi tích thuốc tiên và lượt quay.",tz:"Giờ Đài Loan (UTC+8)",
  days:["Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy","Chủ Nhật"],nextMon:"Thứ Hai tuần sau",today:"Hôm nay",
- ev:{elixirPass:"Thẻ Thông Hành Thuốc Tiên",rapidRush:"Cơn Sốt Thác Lũ",twinFlames:"Ngọn Lửa Song Sinh",taskKnockout:"Hạ Gục Nhiệm Vụ",pickFour:"Chọn Bốn Món",coinRace:"Đua Xu",potionRace:"Đua Thuốc Tiên",shinyTrio:"Bộ Ba Lấp Lánh",lightningPass:"Thẻ Thông Hành Tia Chớp",wheelOfFate:"Vòng Quay Định Mệnh",normalRace:"Đua Thường",adventureRush:"Cơn Sốt Phiêu Lưu (lặp lại được)",warriorArena:"Đấu Trường Chiến Binh"},
+ ev:{elixirPass:"Thẻ Thuốc Tiên",rapidRush:"Cơn Sốt Thác Lũ",twinFlames:"Ngọn Lửa Song Sinh",taskKnockout:"Hạ Gục Nhiệm Vụ",pickFour:"Chọn Bốn Món",coinRace:"Đua Xu",potionRace:"Đua Thuốc Tiên",shinyTrio:"Bộ Ba Lấp Lánh",lightningPass:"Thẻ Tia Chớp",wheelOfFate:"Vòng Quay Định Mệnh",normalRace:"Đua Thường",adventureRush:"Cơn Sốt Phiêu Lưu (lặp lại được)",warriorArena:"Đấu Trường Chiến Binh"},
  attack:"Tấn công",raid:"Đột kích",elixir:"Thuốc tiên",daysN:"{n} ngày",missions:"{n} nhiệm vụ",goldHammer:"Búa vàng",totalN:"Tổng {n}",stages:"{n} chặng",
- freeUnlockCarry:"Mở khóa miễn phí, giữ được đến Thẻ Thông Hành Thuốc Tiên thứ Sáu",loginCountdown:"Đếm ngược 12 giờ sau khi đăng nhập",collectElixir:"Thu thập thuốc tiên",collectPieces:"Thu thập mảnh ghép từ Thẻ Thông Hành Thuốc Tiên",
- freeUnlockNote:"Nhớ nhấn \"Mở khóa miễn phí\" ở Thẻ Thông Hành Thuốc Tiên",normalToPotion:"Đua thường chuyển thành Đua Thuốc Tiên",potionToNormal:"Đua Thuốc Tiên trở lại đua thường",potionTrack:"Giải cuối đường đua thuốc tiên",
+ freeUnlockCarry:"Mở miễn phí, giữ đến Thẻ Thuốc Tiên thứ Sáu",loginCountdown:"12 giờ từ lúc đăng nhập",collectElixir:"Gom thuốc tiên",collectPieces:"Gom mảnh từ Thẻ Thuốc Tiên",
+ freeUnlockNote:"Nhớ nhấn \"Mở khóa miễn phí\" ở Thẻ Thuốc Tiên",normalToPotion:"Thay cho Đua Thường",potionToNormal:"Trở lại sau Đua Thuốc Tiên",potionTrack:"Giải cuối thuốc tiên",
  srcNote:"Tổng hợp từ hướng dẫn cộng đồng. Số liệu trong game là chính xác nhất."
 },
 "ja":{
  title:"ロスト・エクスプローラーズ",langLabel:"言語",
- navPrizes:"報酬",navDinos:"恐竜HP",navPlan:"チーム計画",navBets:"ベット順",navSchedule:"スケジュール",
- lead:"Coin Masterの期間限定イベント。エリクサーを集めて恐竜を攻撃し、1体倒すごとに旗を1本獲得。旗20本で80Kスピンのメイン賞品がもらえます。",
+ navPrizes:"報酬",navDinos:"HP",navPlan:"試算",navBets:"ベット",navSchedule:"日程",
+ lead:"Coin Masterの期間限定イベント。エリクサーで恐竜を1体倒すごとに旗を1本獲得、20本で80Kスピンのメイン賞品がもらえます。",
  statDinos:"体の恐竜",statFlags:"本の旗",statSpins:"メイン賞品スピン",
  howTitle:"遊び方",
- s1t:"エリクサーを集める",s1d:"パス、レース、各種期間限定イベントでエリクサーを入手。",
- s2t:"恐竜を攻撃",s2d:"エリクサーでベットして恐竜のHPをゼロにします。",
- s3t:"報酬バーを進める",s3d:"恐竜を1体倒すごとに旗1本。旗でメイン報酬バーが進みます。",
- prizeTitle:"メインイベント報酬バー",prizeDesc:"全8段階、旗は合計20本。恐竜を1体倒すごとに旗が1本もらえます。",
+ s1t:"エリクサー集め",s1d:"パス、レース、期間限定イベントで入手。",
+ s2t:"恐竜を攻撃",s2d:"エリクサーをベットしてHPをゼロに。",
+ s3t:"報酬バーを進める",s3d:"1体倒すごとに旗1本、バーが進みます。",
+ prizeTitle:"メイン報酬バー",prizeDesc:"全8段階。旗20本ですべての報酬がもらえます。",
  sliderLabel:"倒した恐竜",flags:"旗 {f} / 20",hpSoFar:"必要ダメージ {hp}",unlocked:"報酬 {u}/8 獲得",
  level:"レベル {n}",flagCost:"旗 {c} 本",cum:"累計 {t}",lockedA:"未獲得",unlockedA:"獲得済み",
  spins:"スピン",tokens:"トークン",
- pGreen:"緑の宝箱",pToken:"トークン",pSpins:"スピン",pMystery:"はてな宝箱",pMysteryD:"ランダム報酬",pPurple:"紫の宝箱",pBox:"トークンボックス（中）",pRed:"赤の宝箱",pGrand:"メイン賞品",
- dinoTitle:"恐竜HP一覧",dinoDesc:"各恐竜を倒すのに必要なポイント（2026年9月のデータ）。HPは順番に増えるわけではなく、12・19・20体目が特に硬いです。",dino:"恐竜 {n}",pts:"pt",dinoTotal:"恐竜20体の合計",
- planTitle:"チーム試算",planDesc:"20体すべてを倒して80Kスピンを獲得するためにチーム全体で必要なダメージを、メンバー数で均等に割った目安です。",
- totalHp:"恐竜20体の合計HP",rate:"エリクサー {a} ≈ {b}〜{c}pt",teamSize:"チーム人数",perPts:"1人あたりのポイント",perElx:"1人あたりのエリクサー（目安）",
- betTitle:"恐竜攻略のベット順",betDesc:"コミュニティでまとめた2つのベットパターン。小さいベットで助走し、固定の大きいベットでメイン報酬まで打ったら最初からやり直します。手持ちのエリクサーで選んでください。",
- seq:"パターン {n}",minElx:"エリクサー {n} 以上",row:"×{b} を {x} 回",elx:"エリクサー {e}",warm:"助走合計：エリクサー {e}",
+ pGreen:"緑の宝箱",pToken:"トークン",pSpins:"スピン",pMystery:"はてな宝箱",pMysteryD:"ランダム報酬",pPurple:"紫の宝箱",pBox:"トークン箱（中）",pRed:"赤の宝箱",pGrand:"メイン賞品",
+ dinoTitle:"恐竜HP一覧",dinoDesc:"倒すのに必要なポイント（2026年9月のデータ）。HPは順番どおりに増えず、12・19・20体目が特に硬いです。",dino:"恐竜 {n}",pts:"pt",dinoTotal:"恐竜20体の合計",
+ planTitle:"チーム試算",planDesc:"20体すべてを倒して80Kスピンを得るのに必要なダメージを、メンバーで均等に割った目安です。",
+ totalHp:"恐竜20体の合計HP",rate:"エリクサー {a} ≈ {b}〜{c}pt",teamSize:"チーム人数",perPts:"1人のポイント",perElx:"1人のエリクサー（目安）",
+ betTitle:"恐竜のベット順",betDesc:"小さいベットで助走し、固定の大きいベットでメイン報酬まで打ったら最初に戻ります。手持ちのエリクサーで選んでください。",
+ seq:"パターン {n}",minElx:"エリクサー {n} 以上",row:"{x}回",elx:"エリクサー {e}",warm:"助走計：エリクサー {e}",
  loop:"×{b} でメイン報酬（{p}pt）まで打ち、最初に戻る",perSpin:"1回 エリクサー {e}",
- schedTitle:"週間イベントスケジュール",schedDesc:"ロスト・エクスプローラーズ期間中に毎週ローテーションするイベントです。時間を確認してからエリクサーとスピンを貯めましょう。",tz:"時刻は台湾時間（UTC+8）",
+ schedTitle:"週間スケジュール",schedDesc:"ロスト・エクスプローラーズ期間中に毎週ローテーションするイベントです。時間を確認してからエリクサーとスピンを貯めましょう。",tz:"時刻は台湾時間（UTC+8）",
  days:["月曜日","火曜日","水曜日","木曜日","金曜日","土曜日","日曜日"],nextMon:"翌週月曜日",today:"今日",
  ev:{elixirPass:"エリクサーパス",rapidRush:"激流ラッシュ",twinFlames:"ツインフレイム",taskKnockout:"ミッションノックアウト",pickFour:"4つ選択",coinRace:"コインレース",potionRace:"ポーションレース",shinyTrio:"シャイニートリオ",lightningPass:"ライトニングパス",wheelOfFate:"運命のルーレット",normalRace:"通常レース",adventureRush:"探検ラッシュ（周回可）",warriorArena:"勇者アリーナ"},
  attack:"アタック",raid:"襲撃",elixir:"エリクサー",daysN:"{n}日間",missions:"ミッション{n}個",goldHammer:"金のハンマー",totalN:"合計{n}",stages:"{n}ステージ",
- freeUnlockCarry:"無料解放。金曜のエリクサーパスに持ち越し可",loginCountdown:"ログインから12時間カウントダウン",collectElixir:"エリクサーを集める",collectPieces:"エリクサーパスでピースを集める",
- freeUnlockNote:"エリクサーパスは「無料解放」を忘れずに",normalToPotion:"通常レースがポーションレースに切り替え",potionToNormal:"ポーションレースが通常レースに戻る",potionTrack:"ポーショントラック最終報酬",
+ freeUnlockCarry:"無料解放。金曜のエリクサーパスへ持ち越し",loginCountdown:"ログインから12時間",collectElixir:"エリクサーを集める",collectPieces:"エリクサーパスのピース集め",
+ freeUnlockNote:"エリクサーパスは「無料解放」を忘れずに",normalToPotion:"通常レースから切り替え",potionToNormal:"ポーションレースから戻る",potionTrack:"ポーション最終報酬",
  srcNote:"コミュニティの攻略画像をもとに作成。実際の数値はゲーム内表示が優先です。"
 },
 "ko":{
  title:"잃어버린 탐험대",langLabel:"언어",
- navPrizes:"보상",navDinos:"공룡 체력",navPlan:"팀 계획",navBets:"베팅 순서",navSchedule:"일정",
- lead:"Coin Master 기간 한정 이벤트. 엘릭서를 모아 공룡을 공격하고, 공룡을 하나 쓰러뜨릴 때마다 깃발 1개를 얻습니다. 깃발 20개를 모으면 80K 스핀 메인 보상을 받습니다.",
+ navPrizes:"보상",navDinos:"체력",navPlan:"예상",navBets:"베팅",navSchedule:"일정",
+ lead:"Coin Master 기간 한정 이벤트. 엘릭서로 공룡을 쓰러뜨릴 때마다 깃발 1개를 얻고, 20개를 모으면 80K 스핀 메인 보상을 받습니다.",
  statDinos:"마리 공룡",statFlags:"개 깃발",statSpins:"메인 보상 스핀",
  howTitle:"진행 방법",
- s1t:"엘릭서 모으기",s1d:"패스, 레이스, 각종 기간 한정 이벤트에서 엘릭서를 얻습니다.",
- s2t:"공룡 공격",s2d:"엘릭서로 베팅해 공룡의 체력을 0으로 만듭니다.",
- s3t:"보상 바 채우기",s3d:"공룡을 쓰러뜨릴 때마다 깃발 1개, 깃발로 메인 보상 바가 진행됩니다.",
- prizeTitle:"메인 이벤트 보상 바",prizeDesc:"총 8단계, 깃발 20개. 공룡을 1마리 쓰러뜨릴 때마다 깃발 1개를 얻습니다.",
+ s1t:"엘릭서 모으기",s1d:"패스, 레이스, 기간 한정 이벤트에서 획득.",
+ s2t:"공룡 공격",s2d:"엘릭서로 베팅해 체력을 0으로.",
+ s3t:"보상 바 채우기",s3d:"한 마리당 깃발 1개로 바가 진행됩니다.",
+ prizeTitle:"메인 보상 바",prizeDesc:"총 8단계, 깃발 20개를 모으면 모든 보상을 받습니다.",
  sliderLabel:"쓰러뜨린 공룡",flags:"깃발 {f} / 20",hpSoFar:"필요 피해량 {hp}",unlocked:"보상 {u}/8 획득",
  level:"레벨 {n}",flagCost:"깃발 {c}개",cum:"누적 {t}",lockedA:"잠김",unlockedA:"획득",
  spins:"스핀",tokens:"토큰",
  pGreen:"초록 상자",pToken:"토큰",pSpins:"스핀",pMystery:"물음표 상자",pMysteryD:"랜덤 보상",pPurple:"보라 상자",pBox:"중형 토큰 상자",pRed:"빨간 상자",pGrand:"메인 보상",
- dinoTitle:"공룡 체력표",dinoDesc:"공룡별로 필요한 포인트 (2026년 9월 데이터). 체력은 순서대로 늘지 않으며 12, 19, 20번째가 가장 단단합니다.",dino:"공룡 {n}",pts:"점",dinoTotal:"공룡 20마리 합계",
- planTitle:"팀 예상치",planDesc:"공룡 20마리를 모두 쓰러뜨리고 80K 스핀을 받기 위해 팀 전체가 내야 하는 피해량을 팀원 수로 나눈 값입니다.",
+ dinoTitle:"공룡 체력표",dinoDesc:"공룡별 필요 포인트 (2026년 9월 데이터). 체력은 순서대로 늘지 않으며 12, 19, 20번째가 가장 단단합니다.",dino:"공룡 {n}",pts:"점",dinoTotal:"공룡 20마리 합계",
+ planTitle:"팀 예상치",planDesc:"공룡 20마리를 모두 쓰러뜨리고 80K 스핀을 받는 데 필요한 피해량을 팀원 수로 나눈 값입니다.",
  totalHp:"공룡 20마리 총 체력",rate:"엘릭서 {a} ≈ {b}~{c}점",teamSize:"팀 인원",perPts:"1인당 포인트",perElx:"1인당 엘릭서 (예상)",
- betTitle:"공룡 공략 베팅 순서",betDesc:"커뮤니티가 정리한 두 가지 베팅 패턴: 작은 베팅으로 시작한 뒤 고정된 큰 베팅으로 메인 보상까지 치고 다시 시작합니다. 보유한 엘릭서에 맞춰 고르세요.",
- seq:"순서 {n}",minElx:"엘릭서 최소 {n}",row:"×{b} 베팅 {x}회",elx:"엘릭서 {e}",warm:"준비 단계 합계: 엘릭서 {e}",
- loop:"×{b}로 메인 보상({p}점)까지 진행 후 처음부터 다시",perSpin:"회당 엘릭서 {e}",
+ betTitle:"공룡 베팅 순서",betDesc:"작은 베팅으로 시작해 고정된 큰 베팅으로 메인 보상까지 친 뒤 처음부터 반복합니다. 보유한 엘릭서에 맞춰 고르세요.",
+ seq:"순서 {n}",minElx:"엘릭서 {n} 이상",row:"{x}회",elx:"엘릭서 {e}",warm:"준비 합계: 엘릭서 {e}",
+ loop:"×{b}로 메인 보상({p}점)까지 친 뒤 처음부터 반복",perSpin:"회당 엘릭서 {e}",
  schedTitle:"주간 이벤트 일정",schedDesc:"잃어버린 탐험대 기간 동안 매주 돌아가는 이벤트입니다. 시간을 확인하고 엘릭서와 스핀을 모아 두세요.",tz:"대만 시간 기준 (UTC+8)",
  days:["월요일","화요일","수요일","목요일","금요일","토요일","일요일"],nextMon:"다음 주 월요일",today:"오늘",
  ev:{elixirPass:"엘릭서 패스",rapidRush:"급류 러시",twinFlames:"트윈 플레임",taskKnockout:"미션 녹아웃",pickFour:"네 개 선택",coinRace:"코인 레이스",potionRace:"포션 레이스",shinyTrio:"샤이니 트리오",lightningPass:"번개 패스",wheelOfFate:"운명의 룰렛",normalRace:"일반 레이스",adventureRush:"탐험 러시 (반복 가능)",warriorArena:"전사의 아레나"},
  attack:"공격",raid:"습격",elixir:"엘릭서",daysN:"{n}일",missions:"미션 {n}개",goldHammer:"황금 망치",totalN:"총 {n}",stages:"{n}단계",
- freeUnlockCarry:"무료 잠금 해제, 금요일 엘릭서 패스까지 이어짐",loginCountdown:"로그인 후 12시간 카운트다운",collectElixir:"엘릭서 수집",collectPieces:"엘릭서 패스에서 조각 수집",
- freeUnlockNote:"엘릭서 패스는 \"무료 잠금 해제\"를 꼭 누르세요",normalToPotion:"일반 레이스가 포션 레이스로 전환",potionToNormal:"포션 레이스가 일반 레이스로 복귀",potionTrack:"포션 트랙 최종 보상",
+ freeUnlockCarry:"무료 잠금 해제, 금요일 엘릭서 패스까지 유지",loginCountdown:"로그인 후 12시간",collectElixir:"엘릭서 수집",collectPieces:"엘릭서 패스 조각 수집",
+ freeUnlockNote:"엘릭서 패스는 \"무료 잠금 해제\"를 꼭 누르세요",normalToPotion:"일반 레이스에서 전환",potionToNormal:"포션 레이스에서 복귀",potionTrack:"포션 최종 보상",
  srcNote:"커뮤니티 공략 이미지를 바탕으로 정리했습니다. 실제 수치는 게임 내 표시를 따릅니다."
 },
 "th":{
  title:"นักสำรวจที่สาบสูญ",langLabel:"ภาษา",
- navPrizes:"รางวัล",navDinos:"พลังชีวิตไดโนเสาร์",navPlan:"แผนทีม",navBets:"ลำดับเดิมพัน",navSchedule:"ตารางเวลา",
- lead:"อีเวนต์จำกัดเวลาของ Coin Master สะสมยาวิเศษเพื่อโจมตีไดโนเสาร์ ทุกตัวที่ล้มได้จะได้ธง 1 ผืน สะสมครบ 20 ผืนรับรางวัลใหญ่ 80K สปิน",
+ navPrizes:"รางวัล",navDinos:"พลังชีวิต",navPlan:"ทีม",navBets:"เดิมพัน",navSchedule:"ตาราง",
+ lead:"อีเวนต์จำกัดเวลาของ Coin Master ใช้ยาวิเศษล้มไดโนเสาร์ ล้ม 1 ตัวได้ธง 1 ผืน ครบ 20 ผืนรับรางวัลใหญ่ 80K สปิน",
  statDinos:"ไดโนเสาร์",statFlags:"ธง",statSpins:"สปินรางวัลใหญ่",
  howTitle:"วิธีเล่น",
- s1t:"สะสมยาวิเศษ",s1d:"รับยาวิเศษจากบัตรผ่าน การแข่ง และอีเวนต์จำกัดเวลาต่าง ๆ",
- s2t:"โจมตีไดโนเสาร์",s2d:"ใช้ยาวิเศษวางเดิมพันเพื่อลดพลังชีวิตไดโนเสาร์ให้เหลือศูนย์",
- s3t:"เติมแถบรางวัล",s3d:"ล้มไดโนเสาร์ 1 ตัวได้ธง 1 ผืน ธงจะพาคุณเดินหน้าบนแถบรางวัลหลัก",
- prizeTitle:"แถบรางวัลอีเวนต์หลัก",prizeDesc:"8 ระดับ ใช้ธงทั้งหมด 20 ผืน ล้มไดโนเสาร์ 1 ตัวได้ธง 1 ผืน",
+ s1t:"สะสมยาวิเศษ",s1d:"จากบัตรผ่าน การแข่ง และอีเวนต์จำกัดเวลา",
+ s2t:"โจมตีไดโนเสาร์",s2d:"เดิมพันยาวิเศษจนพลังชีวิตเหลือศูนย์",
+ s3t:"เติมแถบรางวัล",s3d:"ล้ม 1 ตัวได้ธง 1 ผืน แถบจะเดินหน้า",
+ prizeTitle:"แถบรางวัลหลัก",prizeDesc:"8 ระดับ ครบ 20 ธงรับรางวัลทั้งหมด",
  sliderLabel:"ไดโนเสาร์ที่ล้มแล้ว",flags:"ธง {f} / 20",hpSoFar:"ต้องใช้ความเสียหาย {hp} แต้ม",unlocked:"ปลดล็อก {u}/8 รางวัล",
  level:"ระดับ {n}",flagCost:"ธง {c} ผืน",cum:"รวม {t}",lockedA:"ยังไม่ปลดล็อก",unlockedA:"ปลดล็อกแล้ว",
  spins:"สปิน",tokens:"โทเค็น",
- pGreen:"หีบสีเขียว",pToken:"โทเค็น",pSpins:"สปิน",pMystery:"หีบปริศนา",pMysteryD:"รางวัลสุ่ม",pPurple:"หีบสีม่วง",pBox:"กล่องโทเค็นขนาดกลาง",pRed:"หีบสีแดง",pGrand:"รางวัลใหญ่",
- dinoTitle:"พลังชีวิตไดโนเสาร์",dinoDesc:"แต้มที่ต้องใช้ล้มไดโนเสาร์แต่ละตัว (ข้อมูลกันยายน 2026) พลังชีวิตไม่ได้เพิ่มตามลำดับ ตัวที่ 12, 19 และ 20 อึดที่สุด",dino:"ไดโนเสาร์ {n}",pts:"แต้ม",dinoTotal:"รวมไดโนเสาร์ทั้ง 20 ตัว",
- planTitle:"ประมาณการของทีม",planDesc:"ความเสียหายรวมที่ทีมต้องทำเพื่อล้มไดโนเสาร์ครบ 20 ตัวและรับ 80K สปิน หารเฉลี่ยต่อคน",
- totalHp:"พลังชีวิตรวมของไดโนเสาร์ 20 ตัว",rate:"ยาวิเศษ {a} ≈ {b}–{c} แต้ม",teamSize:"จำนวนคนในทีม",perPts:"แต้มต่อคน",perElx:"ยาวิเศษต่อคน (โดยประมาณ)",
- betTitle:"ลำดับการเดิมพันล้มไดโนเสาร์",betDesc:"สองจังหวะเดิมพันที่ชุมชนรวบรวมไว้: เริ่มด้วยเดิมพันเล็ก แล้วใช้เดิมพันใหญ่คงที่จนได้รางวัลหลัก จากนั้นเริ่มใหม่ เลือกตามจำนวนยาวิเศษที่มี",
- seq:"ลำดับที่ {n}",minElx:"เตรียมยาวิเศษอย่างน้อย {n}",row:"เดิมพัน ×{b} จำนวน {x} ครั้ง",elx:"ยาวิเศษ {e}",warm:"ช่วงวอร์มอัพรวม: ยาวิเศษ {e}",
+ pGreen:"หีบสีเขียว",pToken:"โทเค็น",pSpins:"สปิน",pMystery:"หีบปริศนา",pMysteryD:"รางวัลสุ่ม",pPurple:"หีบสีม่วง",pBox:"กล่องโทเค็น (กลาง)",pRed:"หีบสีแดง",pGrand:"รางวัลใหญ่",
+ dinoTitle:"พลังชีวิตไดโนเสาร์",dinoDesc:"แต้มที่ต้องใช้ล้มแต่ละตัว (ข้อมูลกันยายน 2026) พลังชีวิตไม่ได้เพิ่มตามลำดับ ตัวที่ 12, 19 และ 20 อึดที่สุด",dino:"ไดโนเสาร์ {n}",pts:"แต้ม",dinoTotal:"รวมทั้ง 20 ตัว",
+ planTitle:"ประมาณการของทีม",planDesc:"ความเสียหายที่ทีมต้องทำเพื่อล้มครบ 20 ตัวและรับ 80K สปิน หารเฉลี่ยต่อคน",
+ totalHp:"พลังชีวิตรวม 20 ตัว",rate:"ยาวิเศษ {a} ≈ {b}–{c} แต้ม",teamSize:"จำนวนคนในทีม",perPts:"แต้มต่อคน",perElx:"ยาวิเศษต่อคน (ประมาณ)",
+ betTitle:"ลำดับเดิมพัน",betDesc:"เริ่มด้วยเดิมพันเล็ก แล้วใช้เดิมพันใหญ่คงที่จนได้รางวัลหลัก จากนั้นเริ่มใหม่ เลือกตามยาวิเศษที่มี",
+ seq:"ลำดับที่ {n}",minElx:"ยาวิเศษอย่างน้อย {n}",row:"{x} ครั้ง",elx:"ยาวิเศษ {e}",warm:"วอร์มอัพ: ยาวิเศษ {e}",
  loop:"เปลี่ยนเป็น ×{b} จนได้รางวัลหลัก ({p} แต้ม) แล้วเริ่มใหม่",perSpin:"ครั้งละยาวิเศษ {e}",
- schedTitle:"ตารางอีเวนต์รายสัปดาห์",schedDesc:"อีเวนต์ที่หมุนเวียนทุกสัปดาห์ช่วงนักสำรวจที่สาบสูญ ดูเวลาก่อนสะสมยาวิเศษและสปิน",tz:"เวลาไต้หวัน (UTC+8)",
+ schedTitle:"ตารางรายสัปดาห์",schedDesc:"อีเวนต์ที่หมุนเวียนทุกสัปดาห์ช่วงนักสำรวจที่สาบสูญ ดูเวลาก่อนสะสมยาวิเศษและสปิน",tz:"เวลาไต้หวัน (UTC+8)",
  days:["วันจันทร์","วันอังคาร","วันพุธ","วันพฤหัสบดี","วันศุกร์","วันเสาร์","วันอาทิตย์"],nextMon:"วันจันทร์ถัดไป",today:"วันนี้",
  ev:{elixirPass:"บัตรผ่านยาวิเศษ",rapidRush:"กระแสน้ำเชี่ยว",twinFlames:"เปลวไฟแฝด",taskKnockout:"ภารกิจน็อกเอาต์",pickFour:"เลือกสี่อย่าง",coinRace:"แข่งเหรียญ",potionRace:"แข่งยาวิเศษ",shinyTrio:"สามประกายแวววาว",lightningPass:"บัตรผ่านสายฟ้า",wheelOfFate:"วงล้อโชคชะตา",normalRace:"การแข่งปกติ",adventureRush:"กระแสผจญภัย (ทำซ้ำได้)",warriorArena:"สังเวียนนักรบ"},
  attack:"โจมตี",raid:"ปล้น",elixir:"ยาวิเศษ",daysN:"{n} วัน",missions:"{n} ภารกิจ",goldHammer:"ค้อนทอง",totalN:"รวม {n}",stages:"{n} ด่าน",
- freeUnlockCarry:"ปลดล็อกฟรี ใช้ต่อได้ถึงบัตรผ่านยาวิเศษวันศุกร์",loginCountdown:"นับถอยหลัง 12 ชม. หลังล็อกอิน",collectElixir:"สะสมยาวิเศษ",collectPieces:"สะสมชิ้นส่วนจากบัตรผ่านยาวิเศษ",
- freeUnlockNote:"อย่าลืมกด \"ปลดล็อกฟรี\" ที่บัตรผ่านยาวิเศษ",normalToPotion:"การแข่งปกติเปลี่ยนเป็นแข่งยาวิเศษ",potionToNormal:"แข่งยาวิเศษกลับเป็นการแข่งปกติ",potionTrack:"รางวัลสุดท้ายเส้นทางยาวิเศษ",
+ freeUnlockCarry:"ปลดล็อกฟรี ใช้ต่อถึงบัตรผ่านยาวิเศษวันศุกร์",loginCountdown:"12 ชม. หลังล็อกอิน",collectElixir:"สะสมยาวิเศษ",collectPieces:"ชิ้นส่วนจากบัตรผ่านยาวิเศษ",
+ freeUnlockNote:"อย่าลืมกด \"ปลดล็อกฟรี\" ที่บัตรผ่านยาวิเศษ",normalToPotion:"แทนการแข่งปกติ",potionToNormal:"กลับมาแทนแข่งยาวิเศษ",potionTrack:"รางวัลสุดท้ายยาวิเศษ",
  srcNote:"รวบรวมจากคู่มือของชุมชน ค่าจริงให้ยึดตามในเกม"
 },
 "id":{
  title:"Penjelajah yang Hilang",langLabel:"Bahasa",
- navPrizes:"Hadiah",navDinos:"HP Dinosaurus",navPlan:"Rencana tim",navBets:"Urutan taruhan",navSchedule:"Jadwal",
- lead:"Event terbatas Coin Master. Kumpulkan elixir untuk menyerang dinosaurus. Setiap dinosaurus yang dikalahkan memberi satu bendera, dan 20 bendera membuka hadiah utama 80K spin.",
+ navPrizes:"Hadiah",navDinos:"HP",navPlan:"Tim",navBets:"Taruhan",navSchedule:"Jadwal",
+ lead:"Event terbatas Coin Master: serang dinosaurus dengan elixir. Tiap dinosaurus kalah memberi satu bendera, dan 20 bendera meraih hadiah utama 80K spin.",
  statDinos:"dinosaurus",statFlags:"bendera",statSpins:"spin hadiah utama",
  howTitle:"Cara bermain",
- s1t:"Kumpulkan elixir",s1d:"Dapatkan elixir dari pass, balapan, dan event terbatas lainnya.",
- s2t:"Serang dinosaurus",s2d:"Gunakan elixir untuk bertaruh hingga HP dinosaurus habis.",
- s3t:"Isi bar hadiah",s3d:"Setiap dinosaurus yang kalah memberi satu bendera untuk memajukan bar hadiah utama.",
- prizeTitle:"Bar hadiah event utama",prizeDesc:"8 level, total 20 bendera. Setiap dinosaurus yang kalah memberi satu bendera.",
+ s1t:"Kumpulkan elixir",s1d:"Dari pass, balapan, dan event terbatas.",
+ s2t:"Serang dinosaurus",s2d:"Pertaruhkan elixir hingga HP-nya habis.",
+ s3t:"Isi bar hadiah",s3d:"Tiap dinosaurus kalah memberi satu bendera untuk maju.",
+ prizeTitle:"Bar hadiah utama",prizeDesc:"8 level. Kumpulkan 20 bendera untuk semua hadiah.",
  sliderLabel:"Dinosaurus dikalahkan",flags:"Bendera {f} / 20",hpSoFar:"Butuh {hp} poin damage",unlocked:"{u} dari 8 hadiah terbuka",
  level:"Level {n}",flagCost:"{c} bendera",cum:"Total {t}",lockedA:"Terkunci",unlockedA:"Terbuka",
  spins:"spin",tokens:"token",
  pGreen:"Peti hijau",pToken:"Token",pSpins:"Spin",pMystery:"Peti misteri",pMysteryD:"Hadiah acak",pPurple:"Peti ungu",pBox:"Kotak token sedang",pRed:"Peti merah",pGrand:"Hadiah utama",
- dinoTitle:"HP Dinosaurus",dinoDesc:"Poin yang dibutuhkan untuk mengalahkan tiap dinosaurus (data September 2026). HP tidak naik berurutan; dinosaurus 12, 19, dan 20 paling kuat.",dino:"Dinosaurus {n}",pts:"poin",dinoTotal:"Total 20 dinosaurus",
- planTitle:"Perkiraan tim",planDesc:"Total damage yang dibutuhkan tim untuk mengalahkan 20 dinosaurus dan meraih 80K spin, dibagi rata per pemain.",
+ dinoTitle:"HP Dinosaurus",dinoDesc:"Poin untuk mengalahkan tiap dinosaurus (data September 2026). HP tidak naik berurutan: 12, 19, dan 20 paling kuat.",dino:"Dinosaurus {n}",pts:"poin",dinoTotal:"Total 20 dinosaurus",
+ planTitle:"Perkiraan tim",planDesc:"Damage tim untuk mengalahkan 20 dinosaurus dan meraih 80K spin, dibagi rata per pemain.",
  totalHp:"Total HP 20 dinosaurus",rate:"{a} elixir ≈ {b}–{c} poin",teamSize:"Jumlah anggota tim",perPts:"Poin per pemain",perElx:"Elixir per pemain (perkiraan)",
- betTitle:"Urutan taruhan dinosaurus",betDesc:"Dua ritme taruhan dari komunitas: pemanasan dengan taruhan kecil, lalu tahan taruhan besar tetap sampai hadiah utama dan ulangi. Pilih sesuai jumlah elixir Anda.",
- seq:"Urutan {n}",minElx:"Minimal {n} elixir",row:"Taruhan ×{b}, {x} kali",elx:"{e} elixir",warm:"Total pemanasan: {e} elixir",
- loop:"Ganti ke ×{b} sampai hadiah utama ({p} poin), lalu ulangi",perSpin:"{e} elixir per putaran",
- schedTitle:"Jadwal event mingguan",schedDesc:"Event yang bergilir setiap minggu selama Penjelajah yang Hilang. Cek jadwalnya sebelum menabung elixir dan spin.",tz:"Waktu Taiwan (UTC+8)",
+ betTitle:"Urutan taruhan",betDesc:"Pemanasan dengan taruhan kecil, lalu taruhan besar tetap sampai hadiah utama, kemudian ulangi. Pilih sesuai jumlah elixir Anda.",
+ seq:"Urutan {n}",minElx:"Minimal {n} elixir",row:"{x} kali",elx:"{e} elixir",warm:"Pemanasan: {e} elixir",
+ loop:"Ganti ke ×{b} sampai hadiah utama ({p} poin), lalu ulangi",perSpin:"{e} elixir tiap kali",
+ schedTitle:"Jadwal mingguan",schedDesc:"Event yang bergilir setiap minggu selama Penjelajah yang Hilang. Cek jadwalnya sebelum menabung elixir dan spin.",tz:"Waktu Taiwan (UTC+8)",
  days:["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"],nextMon:"Senin berikutnya",today:"Hari ini",
  ev:{elixirPass:"Elixir Pass",rapidRush:"Arus Deras",twinFlames:"Api Kembar",taskKnockout:"Misi KO",pickFour:"Pilih Empat",coinRace:"Balapan Koin",potionRace:"Balapan Ramuan",shinyTrio:"Trio Berkilau",lightningPass:"Lightning Pass",wheelOfFate:"Roda Takdir",normalRace:"Balapan Normal",adventureRush:"Demam Petualangan (bisa diulang)",warriorArena:"Arena Ksatria"},
  attack:"Serangan",raid:"Serbuan",elixir:"Elixir",daysN:"{n} hari",missions:"{n} misi",goldHammer:"Palu emas",totalN:"Total {n}",stages:"{n} tahap",
- freeUnlockCarry:"Buka gratis, terbawa ke Elixir Pass hari Jumat",loginCountdown:"Hitung mundur 12 jam setelah login",collectElixir:"Kumpulkan elixir",collectPieces:"Kumpulkan kepingan dari Elixir Pass",
- freeUnlockNote:"Jangan lupa tekan \"Buka gratis\" di Elixir Pass",normalToPotion:"Balapan normal berganti jadi Balapan Ramuan",potionToNormal:"Balapan Ramuan kembali ke balapan normal",potionTrack:"Hadiah akhir jalur ramuan",
+ freeUnlockCarry:"Buka gratis, terbawa ke Elixir Pass hari Jumat",loginCountdown:"12 jam sejak login",collectElixir:"Kumpulkan elixir",collectPieces:"Kepingan dari Elixir Pass",
+ freeUnlockNote:"Tekan \"Buka gratis\" di Elixir Pass",normalToPotion:"Menggantikan Balapan Normal",potionToNormal:"Kembali dari Balapan Ramuan",potionTrack:"Hadiah akhir ramuan",
  srcNote:"Disusun dari panduan komunitas. Nilai di dalam game yang berlaku."
 },
 "es":{
  title:"Exploradores Perdidos",langLabel:"Idioma",
- navPrizes:"Premios",navDinos:"Vida de dinosaurios",navPlan:"Plan del equipo",navBets:"Apuestas",navSchedule:"Horario",
- lead:"Evento por tiempo limitado de Coin Master. Reúne elixires para atacar dinosaurios. Cada dinosaurio derrotado da una bandera y con 20 banderas desbloqueas el premio principal de 80K tiradas.",
+ navPrizes:"Premios",navDinos:"Vida",navPlan:"Equipo",navBets:"Apuestas",navSchedule:"Horario",
+ lead:"Evento limitado de Coin Master: ataca dinosaurios con elixires. Cada uno derrotado da una bandera y con 20 ganas el premio principal de 80K tiradas.",
  statDinos:"dinosaurios",statFlags:"banderas",statSpins:"tiradas del premio",
  howTitle:"Cómo funciona",
- s1t:"Reúne elixires",s1d:"Consíguelos en pases, carreras y otros eventos por tiempo limitado.",
- s2t:"Ataca dinosaurios",s2d:"Apuesta elixires hasta dejar la vida del dinosaurio en cero.",
- s3t:"Llena la barra de premios",s3d:"Cada dinosaurio derrotado da una bandera que avanza la barra de premios principal.",
- prizeTitle:"Barra de premios del evento",prizeDesc:"8 niveles y 20 banderas en total. Cada dinosaurio derrotado da una bandera.",
+ s1t:"Reúne elixires",s1d:"En pases, carreras y eventos limitados.",
+ s2t:"Ataca dinosaurios",s2d:"Apuesta elixires hasta dejar su vida en cero.",
+ s3t:"Llena la barra",s3d:"Cada dinosaurio derrotado da una bandera para avanzar.",
+ prizeTitle:"Barra de premios",prizeDesc:"8 niveles. Con 20 banderas consigues todos los premios.",
  sliderLabel:"Dinosaurios derrotados",flags:"Banderas {f} / 20",hpSoFar:"{hp} puntos de daño necesarios",unlocked:"{u} de 8 premios desbloqueados",
  level:"Nivel {n}",flagCost:"{c} banderas",cum:"Total {t}",lockedA:"Bloqueado",unlockedA:"Desbloqueado",
  spins:"tiradas",tokens:"fichas",
  pGreen:"Cofre verde",pToken:"Ficha",pSpins:"Tiradas",pMystery:"Cofre misterioso",pMysteryD:"Premio aleatorio",pPurple:"Cofre morado",pBox:"Caja de fichas mediana",pRed:"Cofre rojo",pGrand:"Premio principal",
- dinoTitle:"Vida de los dinosaurios",dinoDesc:"Puntos necesarios para derrotar a cada uno (datos de septiembre de 2026). La vida no sube de forma constante; los dinosaurios 12, 19 y 20 son los más duros.",dino:"Dinosaurio {n}",pts:"pts",dinoTotal:"Total de los 20 dinosaurios",
- planTitle:"Estimación del equipo",planDesc:"El daño total que necesita tu equipo para derrotar a los 20 dinosaurios y ganar 80K tiradas, repartido entre los jugadores.",
- totalHp:"Vida total de los 20 dinosaurios",rate:"{a} elixires ≈ {b}–{c} puntos",teamSize:"Jugadores en el equipo",perPts:"Puntos por jugador",perElx:"Elixires por jugador (aprox.)",
- betTitle:"Secuencia de apuestas",betDesc:"Dos ritmos recopilados por la comunidad: calienta con apuestas pequeñas y luego mantén una apuesta alta fija hasta el premio principal y vuelve a empezar. Elige según tus elixires.",
- seq:"Secuencia {n}",minElx:"Ten al menos {n} elixires",row:"Apuesta ×{b}, {x} veces",elx:"{e} elixires",warm:"Calentamiento: {e} elixires",
+ dinoTitle:"Vida de los dinosaurios",dinoDesc:"Puntos para derrotar a cada uno (datos de septiembre de 2026). La vida no sube en orden: el 12, el 19 y el 20 son los más duros.",dino:"Dinosaurio {n}",pts:"pts",dinoTotal:"Total de los 20",
+ planTitle:"Estimación del equipo",planDesc:"Daño necesario para derrotar a los 20 dinosaurios y ganar 80K tiradas, repartido entre el equipo.",
+ totalHp:"Vida total (20 dinosaurios)",rate:"{a} elixires ≈ {b}–{c} puntos",teamSize:"Jugadores en el equipo",perPts:"Puntos por jugador",perElx:"Elixires por jugador (aprox.)",
+ betTitle:"Secuencia de apuestas",betDesc:"Calienta con apuestas pequeñas, mantén una alta fija hasta el premio principal y vuelve a empezar. Elige según tus elixires.",
+ seq:"Secuencia {n}",minElx:"Mínimo {n} elixires",row:"{x} veces",elx:"{e} elixires",warm:"Calentamiento: {e} elixires",
  loop:"Cambia a ×{b} hasta el premio principal ({p} puntos) y reinicia",perSpin:"{e} elixires cada una",
- schedTitle:"Horario semanal de eventos",schedDesc:"Eventos que rotan cada semana durante Exploradores Perdidos. Revisa los horarios antes de ahorrar elixires y tiradas.",tz:"Hora de Taiwán (UTC+8)",
+ schedTitle:"Horario semanal",schedDesc:"Eventos que rotan cada semana durante Exploradores Perdidos. Revisa los horarios antes de ahorrar elixires y tiradas.",tz:"Hora de Taiwán (UTC+8)",
  days:["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],nextMon:"Lunes siguiente",today:"Hoy",
  ev:{elixirPass:"Pase de Elixir",rapidRush:"Torrente Frenético",twinFlames:"Llamas Gemelas",taskKnockout:"Misión K.O.",pickFour:"Elige Cuatro",coinRace:"Carrera de Monedas",potionRace:"Carrera de Pociones",shinyTrio:"Trío Brillante",lightningPass:"Pase Relámpago",wheelOfFate:"Rueda del Destino",normalRace:"Carrera Normal",adventureRush:"Fiebre de Aventura (repetible)",warriorArena:"Arena del Guerrero"},
  attack:"Ataque",raid:"Asalto",elixir:"Elixires",daysN:"{n} días",missions:"{n} misiones",goldHammer:"Martillo dorado",totalN:"{n} en total",stages:"{n} etapas",
- freeUnlockCarry:"Desbloqueo gratis; se conserva hasta el Pase de Elixir del viernes",loginCountdown:"Cuenta atrás de 12 h al iniciar sesión",collectElixir:"Reúne elixires",collectPieces:"Reúne piezas del Pase de Elixir",
- freeUnlockNote:"Recuerda pulsar \"Desbloqueo gratis\" en el Pase de Elixir",normalToPotion:"Las carreras normales pasan a ser de pociones",potionToNormal:"Las carreras de pociones vuelven a ser normales",potionTrack:"Premio final de la pista de pociones",
+ freeUnlockCarry:"Desbloqueo gratis; sigue en el Pase de Elixir del viernes",loginCountdown:"12 h tras iniciar sesión",collectElixir:"Reúne elixires",collectPieces:"Piezas del Pase de Elixir",
+ freeUnlockNote:"Pulsa \"Desbloqueo gratis\" en el Pase de Elixir",normalToPotion:"Sustituye a la Normal",potionToNormal:"Vuelve tras la de Pociones",potionTrack:"Premio final de pociones",
  srcNote:"Recopilado de guías de la comunidad. Prevalecen los valores del juego."
 },
 "pt":{
  title:"Exploradores Perdidos",langLabel:"Idioma",
- navPrizes:"Prêmios",navDinos:"Vida dos dinossauros",navPlan:"Plano da equipe",navBets:"Apostas",navSchedule:"Agenda",
- lead:"Evento por tempo limitado do Coin Master. Junte elixires para atacar dinossauros. Cada dinossauro derrotado vale uma bandeira, e 20 bandeiras liberam o prêmio principal de 80K giros.",
+ navPrizes:"Prêmios",navDinos:"Vida",navPlan:"Equipe",navBets:"Apostas",navSchedule:"Agenda",
+ lead:"Evento limitado do Coin Master: ataque dinossauros com elixires. Cada um derrotado vale uma bandeira, e 20 bandeiras garantem o prêmio principal de 80K giros.",
  statDinos:"dinossauros",statFlags:"bandeiras",statSpins:"giros do prêmio",
  howTitle:"Como funciona",
- s1t:"Junte elixires",s1d:"Ganhe elixires em passes, corridas e outros eventos por tempo limitado.",
- s2t:"Ataque dinossauros",s2d:"Aposte elixires até zerar a vida do dinossauro.",
- s3t:"Encha a barra de prêmios",s3d:"Cada dinossauro derrotado dá uma bandeira que avança a barra de prêmios principal.",
- prizeTitle:"Barra de prêmios do evento",prizeDesc:"8 níveis e 20 bandeiras no total. Cada dinossauro derrotado vale uma bandeira.",
+ s1t:"Junte elixires",s1d:"Em passes, corridas e eventos limitados.",
+ s2t:"Ataque dinossauros",s2d:"Aposte elixires até zerar a vida dele.",
+ s3t:"Encha a barra",s3d:"Cada dinossauro derrotado dá uma bandeira para avançar.",
+ prizeTitle:"Barra de prêmios",prizeDesc:"8 níveis. Com 20 bandeiras você ganha todos os prêmios.",
  sliderLabel:"Dinossauros derrotados",flags:"Bandeiras {f} / 20",hpSoFar:"{hp} pontos de dano necessários",unlocked:"{u} de 8 prêmios liberados",
  level:"Nível {n}",flagCost:"{c} bandeiras",cum:"Total {t}",lockedA:"Bloqueado",unlockedA:"Liberado",
  spins:"giros",tokens:"fichas",
  pGreen:"Baú verde",pToken:"Ficha",pSpins:"Giros",pMystery:"Baú misterioso",pMysteryD:"Prêmio aleatório",pPurple:"Baú roxo",pBox:"Caixa de fichas média",pRed:"Baú vermelho",pGrand:"Prêmio principal",
- dinoTitle:"Vida dos dinossauros",dinoDesc:"Pontos necessários para derrotar cada um (dados de setembro de 2026). A vida não sobe de forma constante; os dinossauros 12, 19 e 20 são os mais difíceis.",dino:"Dinossauro {n}",pts:"pts",dinoTotal:"Total dos 20 dinossauros",
- planTitle:"Estimativa da equipe",planDesc:"O dano total que sua equipe precisa para derrotar os 20 dinossauros e ganhar 80K giros, dividido entre os jogadores.",
- totalHp:"Vida total dos 20 dinossauros",rate:"{a} elixires ≈ {b}–{c} pontos",teamSize:"Jogadores na equipe",perPts:"Pontos por jogador",perElx:"Elixires por jogador (aprox.)",
- betTitle:"Sequência de apostas",betDesc:"Dois ritmos reunidos pela comunidade: aqueça com apostas pequenas, depois mantenha uma aposta alta fixa até o prêmio principal e recomece. Escolha conforme seus elixires.",
- seq:"Sequência {n}",minElx:"Tenha pelo menos {n} elixires",row:"Aposta ×{b}, {x} vezes",elx:"{e} elixires",warm:"Aquecimento: {e} elixires",
+ dinoTitle:"Vida dos dinossauros",dinoDesc:"Pontos para derrotar cada um (dados de setembro de 2026). A vida não sobe em ordem: o 12, o 19 e o 20 são os mais difíceis.",dino:"Dinossauro {n}",pts:"pts",dinoTotal:"Total dos 20",
+ planTitle:"Estimativa da equipe",planDesc:"Dano necessário para derrotar os 20 dinossauros e ganhar 80K giros, dividido entre a equipe.",
+ totalHp:"Vida total (20 dinossauros)",rate:"{a} elixires ≈ {b}–{c} pontos",teamSize:"Jogadores na equipe",perPts:"Pontos por jogador",perElx:"Elixires por jogador (aprox.)",
+ betTitle:"Sequência de apostas",betDesc:"Aqueça com apostas pequenas, mantenha uma alta fixa até o prêmio principal e recomece. Escolha conforme seus elixires.",
+ seq:"Sequência {n}",minElx:"Mínimo de {n} elixires",row:"{x} vezes",elx:"{e} elixires",warm:"Aquecimento: {e} elixires",
  loop:"Mude para ×{b} até o prêmio principal ({p} pontos) e recomece",perSpin:"{e} elixires cada",
- schedTitle:"Agenda semanal de eventos",schedDesc:"Eventos que se revezam toda semana durante Exploradores Perdidos. Confira os horários antes de guardar elixires e giros.",tz:"Horário de Taiwan (UTC+8)",
+ schedTitle:"Agenda semanal",schedDesc:"Eventos que se revezam toda semana durante Exploradores Perdidos. Confira os horários antes de guardar elixires e giros.",tz:"Horário de Taiwan (UTC+8)",
  days:["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"],nextMon:"Segunda seguinte",today:"Hoje",
  ev:{elixirPass:"Passe de Elixir",rapidRush:"Correnteza Frenética",twinFlames:"Chamas Gêmeas",taskKnockout:"Missão Nocaute",pickFour:"Escolha Quatro",coinRace:"Corrida de Moedas",potionRace:"Corrida de Poções",shinyTrio:"Trio Brilhante",lightningPass:"Passe Relâmpago",wheelOfFate:"Roda do Destino",normalRace:"Corrida Normal",adventureRush:"Febre da Aventura (repetível)",warriorArena:"Arena do Guerreiro"},
  attack:"Ataque",raid:"Saque",elixir:"Elixires",daysN:"{n} dias",missions:"{n} missões",goldHammer:"Martelo dourado",totalN:"{n} no total",stages:"{n} etapas",
- freeUnlockCarry:"Desbloqueio grátis; continua até o Passe de Elixir de sexta",loginCountdown:"Contagem de 12 h após entrar",collectElixir:"Junte elixires",collectPieces:"Junte peças do Passe de Elixir",
- freeUnlockNote:"Lembre de tocar em \"Desbloqueio grátis\" no Passe de Elixir",normalToPotion:"Corridas normais viram Corridas de Poções",potionToNormal:"Corridas de Poções voltam ao normal",potionTrack:"Prêmio final da trilha de poções",
+ freeUnlockCarry:"Desbloqueio grátis; segue no Passe de Elixir de sexta",loginCountdown:"12 h após entrar",collectElixir:"Junte elixires",collectPieces:"Peças do Passe de Elixir",
+ freeUnlockNote:"Toque em \"Desbloqueio grátis\" no Passe de Elixir",normalToPotion:"Substitui a Normal",potionToNormal:"Volta após a de Poções",potionTrack:"Prêmio final de poções",
  srcNote:"Compilado de guias da comunidade. Valem os valores do jogo."
 }
 };
@@ -991,6 +1117,7 @@ var I18N={
 /* ---------------- i18n: time zones, reminders, team dialog ---------------- */
 var EXTRA={
 "zh-Hant":{
+ daysS:["週一","週二","週三","週四","週五","週六","週日"],nextDayS:"下{d}",
  mkHint:"點選隊伍查看",mkClose:"關閉",
  tzName:"台灣時間",tzTpl:"時間為{z}（{o}）",tzSrc:"",nextDay:"下{d}",
  tipsTitle:"提醒您",
@@ -998,87 +1125,95 @@ var EXTRA={
  tip2:"魔藥也別急著拿去探險。",
  tip3:"請等到週五的命運輪盤開始收集藥水後，再取得藥水。",
  motto:"跟著時間走，輕鬆玩活動！",
- schedVer:"資料版本：{v}（{u} 更新）"
+ schedVer:"資料：{v}（{u} 更新）"
 },
 "en":{
+ daysS:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],nextDayS:"Next {d}",
  mkHint:"Tap a team to view it",mkClose:"Close",
- tzName:"US Eastern Time",tzTpl:"Times shown in {z} ({o})",tzSrc:"Converted from Taiwan time (UTC+8).",nextDay:"Next {d}",
+ tzName:"US Eastern Time",tzTpl:"{z} ({o})",tzSrc:"Converted from Taiwan time (UTC+8).",nextDay:"Next {d}",
  tipsTitle:"Heads-up",
- tip1:"Don't merge lightning yet during this event.",
- tip2:"Don't rush to spend elixirs on the expedition either.",
- tip3:"Wait for Friday's Wheel of Fate to start collecting elixirs before you pick up more.",
- motto:"Follow the schedule and enjoy the event with ease!",
- schedVer:"Data version: {v} (updated {u})"
+ tip1:"Don't merge lightning yet this event.",
+ tip2:"Don't rush to spend elixirs on the expedition.",
+ tip3:"Wait for Friday's Wheel of Fate to start collecting elixirs before you get more.",
+ motto:"Follow the schedule and play with ease!",
+ schedVer:"Data: {v} (updated {u})"
 },
 "vi":{
+ daysS:["T2","T3","T4","T5","T6","T7","CN"],nextDayS:"{d} sau",
  mkHint:"Chạm vào một đội để xem",mkClose:"Đóng",
- tzName:"giờ Việt Nam",tzTpl:"Giờ hiển thị theo {z} ({o})",tzSrc:"Quy đổi từ giờ Đài Loan (UTC+8).",nextDay:"{d} tuần sau",
+ tzName:"giờ Việt Nam",tzTpl:"Theo {z} ({o})",tzSrc:"Quy đổi từ giờ Đài Loan (UTC+8).",nextDay:"{d} tuần sau",
  tipsTitle:"Lưu ý",
  tip1:"Sự kiện này đừng vội gộp tia chớp.",
  tip2:"Cũng đừng vội dùng thuốc tiên để thám hiểm.",
- tip3:"Hãy đợi Vòng Quay Định Mệnh thứ Sáu bắt đầu thu thập thuốc tiên rồi mới lấy thuốc tiên.",
+ tip3:"Đợi Vòng Quay Định Mệnh thứ Sáu bắt đầu gom thuốc tiên rồi mới lấy thuốc tiên.",
  motto:"Theo lịch mà chơi, sự kiện thật nhẹ nhàng!",
- schedVer:"Phiên bản dữ liệu: {v} (cập nhật {u})"
+ schedVer:"Dữ liệu: {v} (cập nhật {u})"
 },
 "ja":{
+ daysS:["月","火","水","木","金","土","日"],nextDayS:"翌週{d}",
  mkHint:"チームをタップして表示",mkClose:"閉じる",
- tzName:"日本時間",tzTpl:"時刻は{z}（{o}）で表示",tzSrc:"台湾時間（UTC+8）から換算しています。",nextDay:"翌週の{d}",
+ tzName:"日本時間",tzTpl:"{z}（{o}）",tzSrc:"台湾時間（UTC+8）から換算。",nextDay:"翌週の{d}",
  tipsTitle:"ご注意",
- tip1:"今回のイベントでは、まだ稲妻を合成しないでください。",
+ tip1:"今回は、まだ稲妻を合成しないでください。",
  tip2:"エリクサーも急いで探検に使わないでください。",
- tip3:"金曜日の運命のルーレットでエリクサー集めが始まってから、エリクサーを入手しましょう。",
- motto:"スケジュール通りに進めて、気楽にイベントを楽しもう！",
- schedVer:"データ版：{v}（{u}更新）"
+ tip3:"金曜の運命のルーレットでエリクサー集めが始まってから入手しましょう。",
+ motto:"日程どおりに進めて、気楽に楽しもう！",
+ schedVer:"データ：{v}（{u}更新）"
 },
 "ko":{
+ daysS:["월","화","수","목","금","토","일"],nextDayS:"다음 {d}",
  mkHint:"팀을 눌러 확인하세요",mkClose:"닫기",
- tzName:"한국 시간",tzTpl:"{z} 기준 ({o})",tzSrc:"대만 시간(UTC+8)에서 변환했습니다.",nextDay:"다음 주 {d}",
+ tzName:"한국 시간",tzTpl:"{z} ({o})",tzSrc:"대만 시간(UTC+8)에서 변환.",nextDay:"다음 주 {d}",
  tipsTitle:"알림",
  tip1:"이번 이벤트에서는 번개를 먼저 합치지 마세요.",
  tip2:"엘릭서도 서둘러 탐험에 쓰지 마세요.",
  tip3:"금요일 운명의 룰렛에서 엘릭서 수집이 시작된 뒤에 엘릭서를 얻으세요.",
- motto:"일정대로 따라가며 편하게 이벤트를 즐기세요!",
- schedVer:"데이터 버전: {v} ({u} 업데이트)"
+ motto:"일정대로 편하게 이벤트를 즐기세요!",
+ schedVer:"데이터: {v} ({u} 업데이트)"
 },
 "th":{
+ daysS:["จ.","อ.","พ.","พฤ.","ศ.","ส.","อา."],nextDayS:"{d}หน้า",
  mkHint:"แตะที่ทีมเพื่อดู",mkClose:"ปิด",
- tzName:"เวลาประเทศไทย",tzTpl:"แสดงเวลาตาม{z} ({o})",tzSrc:"แปลงจากเวลาไต้หวัน (UTC+8)",nextDay:"{d}ถัดไป",
+ tzName:"เวลาประเทศไทย",tzTpl:"{z} ({o})",tzSrc:"แปลงจากเวลาไต้หวัน (UTC+8)",nextDay:"{d}ถัดไป",
  tipsTitle:"ข้อควรระวัง",
  tip1:"อีเวนต์นี้อย่าเพิ่งรวมสายฟ้า",
  tip2:"อย่าเพิ่งรีบใช้ยาวิเศษไปผจญภัย",
  tip3:"รอให้วงล้อโชคชะตาวันศุกร์เริ่มสะสมยาวิเศษก่อน แล้วค่อยรับยาวิเศษ",
  motto:"ทำตามตารางเวลา เล่นอีเวนต์ได้สบาย ๆ!",
- schedVer:"ข้อมูลเวอร์ชัน {v} (อัปเดต {u})"
+ schedVer:"ข้อมูล: {v} (อัปเดต {u})"
 },
 "id":{
+ daysS:["Sen","Sel","Rab","Kam","Jum","Sab","Min"],nextDayS:"{d} depan",
  mkHint:"Ketuk tim untuk melihat",mkClose:"Tutup",
- tzName:"WIB (Jakarta)",tzTpl:"Waktu ditampilkan dalam {z} ({o})",tzSrc:"Dikonversi dari waktu Taiwan (UTC+8).",nextDay:"{d} berikutnya",
+ tzName:"WIB Jakarta",tzTpl:"{z} ({o})",tzSrc:"Dikonversi dari waktu Taiwan (UTC+8).",nextDay:"{d} berikutnya",
  tipsTitle:"Perhatian",
  tip1:"Jangan gabungkan petir dulu di event ini.",
  tip2:"Jangan buru-buru memakai elixir untuk berpetualang.",
  tip3:"Tunggu Roda Takdir hari Jumat mulai mengumpulkan elixir, baru ambil elixir.",
  motto:"Ikuti jadwalnya, main event jadi santai!",
- schedVer:"Versi data: {v} (diperbarui {u})"
+ schedVer:"Data: {v} (diperbarui {u})"
 },
 "es":{
+ daysS:["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],nextDayS:"{d} sig.",
  mkHint:"Toca un equipo para verlo",mkClose:"Cerrar",
- tzName:"hora del centro de México",tzTpl:"Horas en {z} ({o})",tzSrc:"Convertidas desde la hora de Taiwán (UTC+8).",nextDay:"{d} siguiente",
+ tzName:"Hora del centro de México",tzTpl:"{z} ({o})",tzSrc:"Convertido de la hora de Taiwán (UTC+8).",nextDay:"{d} siguiente",
  tipsTitle:"Atención",
  tip1:"No combines rayos todavía en este evento.",
- tip2:"Tampoco te apresures a gastar elixires en la expedición.",
+ tip2:"Ni te apresures a gastar elixires en la expedición.",
  tip3:"Espera a que la Rueda del Destino del viernes empiece a reunir elixires antes de conseguir más.",
- motto:"¡Sigue el horario y disfruta el evento sin complicaciones!",
- schedVer:"Versión de datos: {v} (actualizado {u})"
+ motto:"¡Sigue el horario y juega sin complicaciones!",
+ schedVer:"Datos: {v} (actualizado {u})"
 },
 "pt":{
+ daysS:["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"],nextDayS:"{d} seg.",
  mkHint:"Toque num time para ver",mkClose:"Fechar",
- tzName:"horário de Brasília",tzTpl:"Horários em {z} ({o})",tzSrc:"Convertidos do horário de Taiwan (UTC+8).",nextDay:"{d} seguinte",
+ tzName:"Horário de Brasília",tzTpl:"{z} ({o})",tzSrc:"Convertido do horário de Taiwan (UTC+8).",nextDay:"{d} seguinte",
  tipsTitle:"Atenção",
  tip1:"Não combine raios ainda neste evento.",
- tip2:"Também não tenha pressa em gastar elixires na expedição.",
+ tip2:"Nem tenha pressa em gastar elixires na expedição.",
  tip3:"Espere a Roda do Destino de sexta começar a juntar elixires antes de pegar mais.",
- motto:"Siga a agenda e aproveite o evento sem complicação!",
- schedVer:"Versão dos dados: {v} (atualizado em {u})"
+ motto:"Siga a agenda e aproveite sem complicação!",
+ schedVer:"Dados: {v} (atualizado em {u})"
 }
 };
 Object.keys(EXTRA).forEach(function(k){var src=EXTRA[k];for(var p in src)I18N[k][p]=src[p];});
@@ -1112,6 +1247,7 @@ function renderStatic(){
   document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=T(el.getAttribute("data-i18n"));});
   document.title=T("title");
   $("mkClose").setAttribute("aria-label",T("mkClose"));
+  $("langCode").textContent=lang==="zh-Hant"?"中文":lang.toUpperCase();
 }
 
 function prizeDetail(p){
@@ -1151,7 +1287,7 @@ function renderDinos(){
   var max=Math.max.apply(null,DINO_HP),total=0,html="";
   DINO_HP.forEach(function(hp,i){
     total+=hp;
-    html+='<li class="dino'+(hp>=150000?" hard":"")+'"><span class="dino-name">'+ico("i-dino","0 0 64 48")+esc(T("dino",{n:i+1}))+'</span>'+
+    html+='<li class="dino'+(hp>=150000?" hard":"")+'"><span class="dino-name">'+ico("i-dino","0 0 64 48")+'<span class="only-l">'+esc(T("dino",{n:i+1}))+'</span><span class="only-s">'+(i+1)+'</span></span>'+
       '<span class="dino-bar" aria-hidden="true"><i style="width:'+Math.max(2,hp/max*100).toFixed(1)+'%"></i></span>'+
       '<span class="dino-val">'+N(hp)+'<small>'+esc(T("pts"))+'</small></span></li>';
   });
@@ -1175,7 +1311,7 @@ function renderSeqs(){
   SEQS.forEach(function(s,i){
     var warm=0,rows="";
     s.rows.forEach(function(r){var e=r[0]*10*r[1];warm+=e;
-      rows+='<li><span class="mult">×'+r[0]+'</span><span>'+esc(T("row",{b:r[0],x:r[1]}))+'</span><b>'+esc(T("elx",{e:N(e)}))+'</b></li>';});
+      rows+='<li><span class="mult">×'+r[0]+'</span><span>'+esc(T("row",{b:r[0],x:r[1]}))+'</span><b class="only-l">'+esc(T("elx",{e:N(e)}))+'</b><b class="only-s">'+ico("i-elx-sm")+N(e)+'<span class="sr-only"> '+esc(T("elixir"))+'</span></b></li>';});
     html+='<article class="seq"><div class="seq-head">'+ico("i-elixir","0 0 60 70")+'<div><h3>'+esc(T("seq",{n:i+1}))+'</h3><p>'+esc(T("minElx",{n:N(s.min)}))+'</p></div></div>'+
       '<ol>'+rows+'</ol><p class="warm">'+esc(T("warm",{e:N(warm)}))+'</p>'+
       '<div class="loop">'+ico("i-loop")+'<div>'+esc(T("loop",{b:s.loop,p:N(s.prize)}))+'<small>'+esc(T("perSpin",{e:N(s.loop*10)}))+'</small></div></div></article>';
@@ -1192,7 +1328,7 @@ function tagHTML(t){
     case "raid":return tg("i-shovel",T("raid")+" "+v);
     case "spins":return tg("i-bolt",v);
     case "spinsTotal":return tg("i-bolt",T("totalN",{n:v}));
-    case "elixir":return tg("i-elx-sm",v+" "+T("elixir"));
+    case "elixir":return '<span class="tag">'+ico("i-elx-sm")+v+'<span class="only-l">'+esc(T("elixir"))+'</span></span>';
     case "elixirOnly":return tg("i-elx-sm",T("elixir"));
     case "goldHammer":return tg("i-goldhammer",T("goldHammer"));
     case "track":return tg("i-elx-sm",T("potionTrack")+" "+v);
@@ -1242,9 +1378,10 @@ function renderSchedule(){
   });
   var seen={},html="";
   groups.forEach(function(g){
-    var name=seen[g.wd]?T("nextDay",{d:days[g.wd]}):days[g.wd];seen[g.wd]=1;
+    var again=seen[g.wd],name=again?T("nextDay",{d:days[g.wd]}):days[g.wd];
+    var sd=I18N[lang].daysS[g.wd],shortName=again?T("nextDayS",{d:sd}):sd;seen[g.wd]=1;
     var isToday=g.key===todayKey;
-    html+='<article class="day'+(isToday?" today":"")+'"><h3>'+esc(name)+(isToday?'<em>'+esc(T("today"))+'</em>':"")+'</h3>';
+    html+='<article class="day'+(isToday?" today":"")+'"><h3><span class="only-l">'+esc(name)+'</span><span class="only-s">'+esc(shortName)+'</span>'+(isToday?'<em>'+esc(T("today"))+'</em>':"")+'</h3>';
     g.items.forEach(function(e){var it=e.it;
       html+='<div class="ev"><time>'+e.t+'</time><div><h4>'+esc(evs[it.ev])+'</h4><div class="tags">'+it.tags.map(tagHTML).join("")+'</div>'+
         (it.note?'<div class="note">'+ico("i-info")+'<span>'+esc(T(it.note))+'</span></div>':"")+'</div></div>';
@@ -1257,7 +1394,7 @@ function renderSchedule(){
 function syncHeader(){document.documentElement.style.setProperty("--hdr",document.querySelector(".topbar").offsetHeight+"px");fitSchedule();}
 
 /* phones: shrink the whole schedule proportionally so one tap on the nav shows all of it */
-var MIN_FIT=0.62;
+var MIN_FIT=0.8;  // below this the text is too small to read, so very short phones scroll a little instead
 function fitSchedule(){
   var box=$("schedBox"),el=$("schedFit");
   el.style.transform="";el.style.width="";box.style.height="";
@@ -1337,7 +1474,9 @@ $("langSel").addEventListener("change",function(){
   var u=new URL(location.href);u.searchParams.set("lang",lang);history.replaceState(null,"",u);
   renderAll();
 });
-window.addEventListener("resize",syncHeader);
+// refit on width changes only: on phones the browser toolbar changes the height while scrolling, which would make the page jump
+var lastW=window.innerWidth;
+window.addEventListener("resize",function(){if(window.innerWidth===lastW)return;lastW=window.innerWidth;syncHeader();});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(syncHeader);
 })();
 </script>
