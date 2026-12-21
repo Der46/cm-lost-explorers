@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>失落探險隊</title>
-<meta name="description" content="Coin Master 失落探險隊活動攻略：獎勵條、恐龍血量、全隊估算、下注順序與每週活動時間表。大佬群CSL製作。">
+<meta name="description" content="Coin Master 失落探險隊活動攻略：獎勵條、恐龍血量、全隊估算、下注順序與每週活動時間表。大佬群製作。">
 <meta name="theme-color" content="#0E2116">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F2A93B'/%3E%3Cpath d='M10 40Q14 32 24 32L32 30Q36 20 44 18L54 18Q58 19 58 24L58 28L50 29L51 32L46 33Q44 38 40 40L40 48L36 48L34 42L28 42L28 48L22 48L23 42Q16 42 10 40Z' fill='%230E2116'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="mark.webp" type="image/webp" fetchpriority="high">
 <style>
 :root{
   --canopy:#0E2116;
@@ -76,8 +77,9 @@ a{color:var(--amber)}
 .title-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 20px}
 .hero h1{margin:0;padding:.2em 0 .16em;font-family:var(--font-display);font-weight:800;font-size:clamp(2.7rem,8.5vw,5.6rem);line-height:1.3;letter-spacing:-.01em;background:linear-gradient(180deg,#FFF3C9 0%,#F7C35A 52%,#E08A1C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #7a3f0b) drop-shadow(0 7px 0 #3d2006) drop-shadow(0 14px 22px rgba(0,0,0,.45))}
 .hero .en-name{display:block;margin-top:2px;line-height:1.4;font-family:var(--font-display);font-weight:700;font-size:clamp(1rem,2.4vw,1.3rem);color:var(--moss)}
-.seal{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:8px 14px 8px 10px;background:var(--lava);color:#FFF4DE;font-family:var(--font-display);font-weight:800;font-size:1rem;line-height:1.2;border-radius:10px;transform:rotate(-4deg);box-shadow:inset 0 0 0 2px rgba(255,236,200,.55),inset 0 0 0 5px var(--lava),inset 0 0 0 6px rgba(255,236,200,.35),0 6px 16px rgba(0,0,0,.35);white-space:nowrap}
+.seal{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:8px 14px 8px 10px;background:var(--lava);color:#FFF4DE;font-family:var(--font-display);font-weight:800;font-size:1rem;line-height:1.2;border:0;border-radius:10px;min-height:44px;cursor:pointer;transition:filter .2s;transform:rotate(-4deg);box-shadow:inset 0 0 0 2px rgba(255,236,200,.55),inset 0 0 0 5px var(--lava),inset 0 0 0 6px rgba(255,236,200,.35),0 6px 16px rgba(0,0,0,.35);white-space:nowrap}
 .seal svg{width:22px;height:22px}
+.seal:hover{filter:brightness(1.12)}
 .lead{margin:22px 0 0;font-size:clamp(1.02rem,2.2vw,1.18rem);color:var(--bone);max-width:34em;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .stats{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0;padding:0;list-style:none}
 .stats li{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;background:rgba(14,33,22,.72);border:1px solid rgba(242,169,59,.35);border-radius:999px}
@@ -280,9 +282,50 @@ footer{padding:44px 0 56px;border-top:1px solid rgba(242,169,59,.18);background:
 footer svg{width:64px;height:48px;margin:0 auto 10px;color:var(--fern-line)}
 footer p{margin:4px 0;color:var(--bone-dim);font-size:.9rem}
 footer .copy{font-family:var(--font-display);font-weight:800;color:var(--bone);font-size:1.05rem}
+.mk-link{font:inherit;font-weight:800;color:var(--amber);background:none;border:0;min-width:44px;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}
+.mk-link:hover{color:var(--bone)}
+
+/* ---------- splash ---------- */
+.splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;cursor:pointer;background:radial-gradient(circle at 50% 45%,var(--fern),var(--canopy) 70%);animation:splashOut .4s ease-in 1s forwards}
+.splash img{width:min(78vw,62vh,460px);height:auto;animation:splashIn .45s ease-out both}
+@keyframes splashIn{from{opacity:0;transform:scale(.9)}}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+/* !important: the global reduced-motion rule above switches every animation off, which would leave the splash on screen */
+@media (prefers-reduced-motion:reduce){
+  .splash{animation:splashOut .01s linear 1s forwards!important}
+  .splash img{animation:splashIn .01s linear both!important}
+}
+
+/* ---------- team dialog ---------- */
+.mk{width:min(520px,calc(100vw - 12px));max-width:none;max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);margin:auto;padding:0;overflow:hidden;color:var(--bone);background:var(--canopy-2);border:1px solid rgba(242,169,59,.45);border-radius:var(--radius-lg);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.mk[open]{display:flex;flex-direction:column}
+.mk::backdrop{background:rgba(5,12,8,.78)}
+.mk-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 4px 0 18px}
+.mk-head h2{margin:0;font-family:var(--font-display);font-weight:800;font-size:1.15rem;line-height:1.4;color:var(--amber)}
+.mk-x{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--bone-dim);font:700 1.1rem/1 var(--font-body);cursor:pointer}
+.mk-x:hover{color:var(--bone);background:rgba(255,255,255,.08)}
+.mk :focus-visible{outline-offset:-3px}
+/* flex must stay 1 1 auto: a 0 basis collapses this area on iPhone Safari */
+.mk-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 8px 10px}
+/* always square, so the badge hotspots stay aligned and the tabs do not move when the picture changes */
+.mk-stage{position:relative;display:grid;place-items:center;width:min(100%,100vh - 170px);width:min(100%,100dvh - 170px);aspect-ratio:1;margin:0 auto}
+.mk-stage img{width:100%;height:auto;object-fit:contain;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px)}
+.mk-stage.team img{border-radius:var(--radius-md);max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px)}
+.mk-stage.team .mk-hot{display:none}
+.mk-hot{position:absolute;padding:0;border:2px solid transparent;border-radius:12px;background:transparent;cursor:pointer;transition:background .15s,border-color .15s}
+.mk-hot:hover,.mk-hot:focus-visible{background:rgba(64,224,255,.2);border-color:rgba(64,224,255,.9);outline:none}
+.mk-hint{margin:2px 0 6px;text-align:center;font-size:.85rem;line-height:1.6;color:var(--bone-dim)}
+.mk-stage.team+.mk-hint{visibility:hidden}
+.mk-tabs{display:grid;grid-template-columns:1.15fr .8fr .85fr 1.45fr 1fr;gap:4px}
+.mk-tabs button{min-width:0;min-height:44px;padding:0;border:1px solid var(--fern-line);border-radius:10px;background:var(--fern);color:var(--bone);font:800 .92rem/1.2 var(--font-display);white-space:nowrap;cursor:pointer}
+.mk-tabs button:hover{border-color:var(--amber)}
+.mk-tabs button[aria-selected="true"]{background:linear-gradient(180deg,#FFE7A8,var(--amber));border-color:var(--amber);color:var(--ink)}
+.mk-tabs button[aria-selected="true"]:focus-visible{outline-color:var(--ink)}
+@media (max-width:360px){.mk-tabs button{font-size:.8rem}}
 </style>
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true"><img src="mark.webp" alt="" width="480" height="480"></div>
 
 <!-- ================= SVG sprite: rewards & icons ================= -->
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -528,7 +571,7 @@ footer .copy{font-family:var(--font-display);font-weight:800;color:var(--bone);f
       <div class="hero-inner">
         <div class="title-row">
           <h1><span data-i18n="title">失落探險隊</span><span class="en-name">Lost Explorers</span></h1>
-          <span class="seal"><svg aria-hidden="true"><use href="#i-seal"/></svg>大佬群CSL製作</span>
+          <button type="button" class="seal" data-mk-open aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-seal"/></svg>大佬群製作</button>
         </div>
         <p class="lead" data-i18n="lead"></p>
         <ul class="stats">
@@ -624,13 +667,43 @@ footer .copy{font-family:var(--font-display);font-weight:800;color:var(--bone);f
 
 <footer>
   <svg viewBox="0 0 64 48" aria-hidden="true"><use href="#i-dino"/></svg>
-  <p class="copy">© <span id="year">2026</span> 大佬群CSL製作</p>
+  <p class="copy">Copyright © <span id="year">2026</span> <button type="button" class="mk-link" data-mk-open aria-haspopup="dialog">大佬群</button> 製作</p>
   <p data-i18n="srcNote"></p>
 </footer>
+
+<dialog class="mk" id="mk" aria-labelledby="mkTitle">
+  <div class="mk-head"><h2 id="mkTitle">大佬群</h2><button type="button" class="mk-x" id="mkClose">✕</button></div>
+  <div class="mk-body">
+    <div class="mk-stage" id="mkStage" role="tabpanel">
+      <img id="mkImg" src="mark.webp" alt="大佬群">
+      <button type="button" class="mk-hot" data-team="0" aria-label="CM大佬群" style="left:5.9%;top:12.3%;width:39.6%;height:20.8%"></button>
+      <button type="button" class="mk-hot" data-team="1" aria-label="SOF大佬群" style="left:54.8%;top:12.2%;width:40.9%;height:20.4%"></button>
+      <button type="button" class="mk-hot" data-team="2" aria-label="Gangster大佬群" style="left:1.5%;top:68.2%;width:47.8%;height:20%"></button>
+      <button type="button" class="mk-hot" data-team="3" aria-label="CM.B大佬群" style="left:53.8%;top:68.2%;width:43.2%;height:19.5%"></button>
+    </div>
+    <p class="mk-hint" data-i18n="mkHint"></p>
+    <div class="mk-tabs" id="mkTabs" role="tablist" aria-labelledby="mkTitle">
+      <button type="button" role="tab" aria-controls="mkStage" data-team="-1" aria-selected="true">大佬群</button>
+      <button type="button" role="tab" aria-controls="mkStage" data-team="0" aria-selected="false">CM</button>
+      <button type="button" role="tab" aria-controls="mkStage" data-team="1" aria-selected="false">SOF</button>
+      <button type="button" role="tab" aria-controls="mkStage" data-team="2" aria-selected="false">Gangster</button>
+      <button type="button" role="tab" aria-controls="mkStage" data-team="3" aria-selected="false">CM.B</button>
+    </div>
+  </div>
+</dialog>
 
 <script>
 (function(){
 "use strict";
+
+/* ---------------- splash ---------------- */
+(function(){
+  var sp=document.getElementById("splash");
+  function drop(){if(sp.parentNode)sp.parentNode.removeChild(sp);}
+  sp.addEventListener("animationend",function(e){if(e.target===sp)drop();});
+  sp.addEventListener("click",drop);
+  setTimeout(drop,1800);
+})();
 
 /* ---------------- data ---------------- */
 var DINO_HP=[5000,8500,20000,80000,10000,30000,12500,75000,17000,45000,18000,150000,85000,55000,30000,65000,75000,110000,250000,400000];
@@ -915,9 +988,10 @@ var I18N={
 }
 };
 
-/* ---------------- i18n: time zones + reminders ---------------- */
+/* ---------------- i18n: time zones, reminders, team dialog ---------------- */
 var EXTRA={
 "zh-Hant":{
+ mkHint:"點選隊伍查看",mkClose:"關閉",
  tzName:"台灣時間",tzTpl:"時間為{z}（{o}）",tzSrc:"",nextDay:"下{d}",
  tipsTitle:"提醒您",
  tip1:"這次活動不要先合併閃電。",
@@ -927,6 +1001,7 @@ var EXTRA={
  schedVer:"資料版本：{v}（{u} 更新）"
 },
 "en":{
+ mkHint:"Tap a team to view it",mkClose:"Close",
  tzName:"US Eastern Time",tzTpl:"Times shown in {z} ({o})",tzSrc:"Converted from Taiwan time (UTC+8).",nextDay:"Next {d}",
  tipsTitle:"Heads-up",
  tip1:"Don't merge lightning yet during this event.",
@@ -936,6 +1011,7 @@ var EXTRA={
  schedVer:"Data version: {v} (updated {u})"
 },
 "vi":{
+ mkHint:"Chạm vào một đội để xem",mkClose:"Đóng",
  tzName:"giờ Việt Nam",tzTpl:"Giờ hiển thị theo {z} ({o})",tzSrc:"Quy đổi từ giờ Đài Loan (UTC+8).",nextDay:"{d} tuần sau",
  tipsTitle:"Lưu ý",
  tip1:"Sự kiện này đừng vội gộp tia chớp.",
@@ -945,6 +1021,7 @@ var EXTRA={
  schedVer:"Phiên bản dữ liệu: {v} (cập nhật {u})"
 },
 "ja":{
+ mkHint:"チームをタップして表示",mkClose:"閉じる",
  tzName:"日本時間",tzTpl:"時刻は{z}（{o}）で表示",tzSrc:"台湾時間（UTC+8）から換算しています。",nextDay:"翌週の{d}",
  tipsTitle:"ご注意",
  tip1:"今回のイベントでは、まだ稲妻を合成しないでください。",
@@ -954,6 +1031,7 @@ var EXTRA={
  schedVer:"データ版：{v}（{u}更新）"
 },
 "ko":{
+ mkHint:"팀을 눌러 확인하세요",mkClose:"닫기",
  tzName:"한국 시간",tzTpl:"{z} 기준 ({o})",tzSrc:"대만 시간(UTC+8)에서 변환했습니다.",nextDay:"다음 주 {d}",
  tipsTitle:"알림",
  tip1:"이번 이벤트에서는 번개를 먼저 합치지 마세요.",
@@ -963,6 +1041,7 @@ var EXTRA={
  schedVer:"데이터 버전: {v} ({u} 업데이트)"
 },
 "th":{
+ mkHint:"แตะที่ทีมเพื่อดู",mkClose:"ปิด",
  tzName:"เวลาประเทศไทย",tzTpl:"แสดงเวลาตาม{z} ({o})",tzSrc:"แปลงจากเวลาไต้หวัน (UTC+8)",nextDay:"{d}ถัดไป",
  tipsTitle:"ข้อควรระวัง",
  tip1:"อีเวนต์นี้อย่าเพิ่งรวมสายฟ้า",
@@ -972,6 +1051,7 @@ var EXTRA={
  schedVer:"ข้อมูลเวอร์ชัน {v} (อัปเดต {u})"
 },
 "id":{
+ mkHint:"Ketuk tim untuk melihat",mkClose:"Tutup",
  tzName:"WIB (Jakarta)",tzTpl:"Waktu ditampilkan dalam {z} ({o})",tzSrc:"Dikonversi dari waktu Taiwan (UTC+8).",nextDay:"{d} berikutnya",
  tipsTitle:"Perhatian",
  tip1:"Jangan gabungkan petir dulu di event ini.",
@@ -981,6 +1061,7 @@ var EXTRA={
  schedVer:"Versi data: {v} (diperbarui {u})"
 },
 "es":{
+ mkHint:"Toca un equipo para verlo",mkClose:"Cerrar",
  tzName:"hora del centro de México",tzTpl:"Horas en {z} ({o})",tzSrc:"Convertidas desde la hora de Taiwán (UTC+8).",nextDay:"{d} siguiente",
  tipsTitle:"Atención",
  tip1:"No combines rayos todavía en este evento.",
@@ -990,6 +1071,7 @@ var EXTRA={
  schedVer:"Versión de datos: {v} (actualizado {u})"
 },
 "pt":{
+ mkHint:"Toque num time para ver",mkClose:"Fechar",
  tzName:"horário de Brasília",tzTpl:"Horários em {z} ({o})",tzSrc:"Convertidos do horário de Taiwan (UTC+8).",nextDay:"{d} seguinte",
  tipsTitle:"Atenção",
  tip1:"Não combine raios ainda neste evento.",
@@ -1029,6 +1111,7 @@ function renderStatic(){
   document.documentElement.lang=lang;
   document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=T(el.getAttribute("data-i18n"));});
   document.title=T("title");
+  $("mkClose").setAttribute("aria-label",T("mkClose"));
 }
 
 function prizeDetail(p){
@@ -1199,11 +1282,54 @@ function renderAll(){
   renderStatic();renderPrizes();renderDinos();renderPlan();renderSeqs();renderSchedule();syncHeader();
 }
 
+/* ---------------- team dialog ---------------- */
+/* names are proper nouns and are never translated */
+var TEAMS=[
+  {name:"CM大佬群",       src:"team-cm.webp"},
+  {name:"SOF大佬群",      src:"team-sof.webp"},
+  {name:"Gangster大佬群", src:"team-gangster.webp"},
+  {name:"CM.B大佬群",     src:"team-cmb.webp"}
+];
+function showTeam(i){
+  var t=TEAMS[i],img=$("mkImg");
+  img.src=t?t.src:"mark.webp";
+  img.alt=t?t.name:"大佬群";
+  $("mkStage").classList.toggle("team",!!t);
+  $("mkTabs").querySelectorAll("button").forEach(function(b){
+    var on=+b.getAttribute("data-team")===i;
+    b.setAttribute("aria-selected",on?"true":"false");
+    b.tabIndex=on?0:-1;
+  });
+}
+function initTeams(){
+  var dlg=$("mk"),tabs=[].slice.call($("mkTabs").children);
+  document.querySelectorAll("[data-mk-open]").forEach(function(b){b.addEventListener("click",function(){showTeam(-1);dlg.showModal();});});
+  $("mkClose").addEventListener("click",function(){dlg.close();});
+  dlg.addEventListener("close",function(){showTeam(-1);});
+  dlg.addEventListener("click",function(e){
+    if(e.target===dlg){dlg.close();return;}
+    var b=e.target.closest("[data-team]");if(!b)return;
+    var i=+b.getAttribute("data-team");
+    showTeam(i);
+    // the hotspot is hidden now, so move focus to the matching tab
+    if(b.classList.contains("mk-hot"))tabs[i+1].focus();
+  });
+  $("mkTabs").addEventListener("keydown",function(e){
+    var k=tabs.indexOf(document.activeElement),n=tabs.length;
+    if(e.key==="ArrowRight")k=(k+1)%n;else if(e.key==="ArrowLeft")k=(k+n-1)%n;
+    else if(e.key==="Home")k=0;else if(e.key==="End")k=n-1;else return;
+    e.preventDefault();tabs[k].focus();showTeam(k-1);
+  });
+  showTeam(-1);
+  TEAMS.forEach(function(t){new Image().src=t.src;});
+}
+
 /* ---------------- init ---------------- */
 lang=pickLang();
 $("langSel").value=lang;
 $("year").textContent=new Date().getFullYear();
 renderAll();
+initTeams();
 
 $("langSel").addEventListener("change",function(){
   lang=this.value;

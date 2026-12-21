@@ -5,7 +5,7 @@
 ## 專案概要
 
 - **內容**：Coin Master「失落探險隊（Lost Explorers）」活動攻略頁，說明活動玩法、主活動獎勵、恐龍血量、全隊估算、下注順序與每週活動時間表。
-- **署名**：大佬群CSL製作。頁首印章與頁尾 `© {年份} 大佬群CSL製作` 必須保留；瀏覽器分頁標題只顯示各語言的活動名稱，不加署名。
+- **署名**：大佬群製作（舊署名「CSL」已移除，不要加回）。hero 標題旁的印章按鈕「大佬群製作」與頁尾 `Copyright © {年份} 大佬群 製作` 必須保留，兩者點擊後都開啟隊伍視窗；瀏覽器分頁標題只顯示各語言的活動名稱，不加署名。
 - **線上網址**：https://der46.github.io/cm-lost-explorers/
 - **部署**：GitHub Pages，來源為 `main` 分支根目錄。push 到 `main` 後約 30 秒自動重新部署，不需建置步驟。
 
@@ -13,18 +13,20 @@
 
 | 檔案 | 用途 |
 |---|---|
-| `index.html` | 整個網站：CSS、SVG sprite、HTML、資料、翻譯與 JS 全部內嵌於單一檔案 |
+| `index.html` | 整個網站：CSS、SVG sprite、HTML、資料、翻譯與 JS 全部內嵌於單一檔案（點陣圖除外） |
+| `mark.webp` | 大佬群 logo（480×480、透明背景），用於開場動畫與隊伍視窗 |
+| `team-cm.webp`、`team-sof.webp`、`team-gangster.webp`、`team-cmb.webp` | 四個隊伍的截圖 |
 | `README.md` | 對外說明與網址 |
 | `.nojekyll` | 讓 GitHub Pages 略過 Jekyll 處理 |
 | `CLAUDE.md` | 本檔 |
 
-刻意維持**單檔、零依賴、無建置工具**。外部資源只有 Google Fonts（Baloo 2、Nunito）；CJK 與泰文依賴系統字型 fallback（見 `--font-display`、`--font-body`）。除非使用者明確要求，不要引入框架、打包工具或 npm 套件。
+刻意維持**單一 HTML 檔、零依賴、無建置工具**，圖片以相對路徑引用。外部資源只有 Google Fonts（Baloo 2、Nunito）；CJK 與泰文依賴系統字型 fallback（見 `--font-display`、`--font-body`）。除非使用者明確要求，不要引入框架、打包工具或 npm 套件。
 
 ## `index.html` 內部結構
 
 依序為：
 
-1. **`<style>`**：以 `/* ---------- 區塊名 ---------- */` 分段（header、hero、sections、prize trail、dinos、plan、bets、schedule、footer）。
+1. **`<style>`**：以 `/* ---------- 區塊名 ---------- */` 分段（header、hero、sections、prize trail、dinos、plan、bets、schedule、footer、splash、team dialog）。
 2. **SVG sprite**（`<svg class="sprite">`）：
    - `<defs>` 內是共用漸層（`gGold`、`gGlass`、`gCoin`…）與 `chestClip`。
    - 獎勵圖示以 `r-` 開頭（`r-chest-green`、`r-token`、`r-spins`、`r-chest-mystery`、`r-chest-purple`、`r-tokenbox`、`r-chest-red`、`r-spins-grand`），依使用者提供的附圖繪製；寶箱共用 `chest-frame`。
@@ -33,7 +35,7 @@
 3. **HTML 區塊**（依頁面順序）：`.hero`、`#how`、`#schedule`、`#prizes`、`#dinos`、`#plan`、`#bets`、`footer`。時間表刻意緊接在「活動怎麼玩」之後，讓使用者一進頁面就看到玩法與時程；導覽列也以「時間表」為第一項。區塊背景以 `.alt` 交替。靜態文字以 `data-i18n="key"` 標記，動態內容由 JS 渲染進對應容器。
 4. **`<script>`**（單一 IIFE，ES5 寫法：`var`、`function`，請維持一致）：
    - **資料**：`DINO_HP`（20 隻恐龍血量）、`PRIZES`（8 關獎勵：旗數 `cost`、圖示、名稱 key、`detail`）、`SEQS`（兩套下注順序）、`SCHEDULE`（每週活動）。
-   - **翻譯**：`I18N`（主要字串）與 `EXTRA`（時區、提醒卡片與資料版本字串，啟動時合併進 `I18N`）。
+   - **翻譯**：`I18N`（主要字串）與 `EXTRA`（時區、提醒卡片、資料版本與隊伍視窗字串，啟動時合併進 `I18N`）。
    - **時區**：`SRC_TZ` / `SRC_OFF_H`（原始資料為台灣時間 UTC+8）、`ZONES`（各語言對應時區）。
    - **工具函式**：`T(key, vars)` 翻譯並代入 `{var}`，缺字時退回英文；`N()` 依語系格式化數字；`esc()` HTML 跳脫；`ico()` 產生圖示。
    - **渲染**：`renderAll()` 依序呼叫 `renderStatic`、`renderPrizes`、`renderDinos`、`renderPlan`、`renderSeqs`、`renderSchedule`、`syncHeader`；切換語言時整頁重繪。
@@ -70,6 +72,15 @@
 - 「今天」標記以所選時區的當地日期判斷。
 - 時區標籤（例如 `UTC+8`）由 `offsetLabel()` 動態計算，會自動反映夏令時間。
 
+## 開場動畫與隊伍視窗
+
+- `#splash` 必須是 `<body>` 的第一個元素並寫死在 HTML，避免先閃出網頁。每次開啟都播放：logo 淡入 0.45 秒、1 秒後淡出 0.4 秒；`animationend`、點擊或 1.8 秒保險計時都會移除它。
+- 全域的 `prefers-reduced-motion` 規則會關掉所有動畫，`.splash` 因此以 `!important` 另設 0.01 秒動畫，不可移除。
+- 隊伍視窗為 `<dialog id="mk">`，任何帶 `data-mk-open` 的按鈕都能開啟。`showTeam(-1)` 顯示 logo，`0`–`3` 對應 `TEAMS`；開啟與關閉時都重設為 logo。
+- 徽章熱區（`.mk-hot`）的百分比是依 `mark.webp` 實際量測；更換 logo 時必須重新量測。`.mk-stage` 固定為正方形，讓熱區對齊且切換時按鈕不會移動。
+- `.mk-body` 必須是 `flex:1 1 auto`，寫成 `flex:1` 在 iPhone Safari 會被壓扁。
+- 隊伍名稱與「大佬群」不翻譯；提示文字 `mkHint` 與關閉鈕 `mkClose` 需 9 種語言。
+
 ## 資料規則
 
 - 數值以使用者提供的社群攻略圖為準（2026 年 9 月資料）。`DINO_HP` 總和應為 1,541,000，4 人平均 385,250。
@@ -103,6 +114,7 @@
    同時確認「活動怎麼玩」三個步驟在同一列，且捲到 `#schedule` 時整個時間表在頁首下方一個畫面內完整顯示。
 3. 確認恐龍血量合計為 1,541,000，全隊估算為每人 385,250 點、約 9,600–12,800 魔藥。
 4. 時間表：中文版星期六只有 22:05，星期日依序為 00:00、02:00、23:50；切換日文時星期六為 23:05，星期日為 01:00、03:00。
+5. 以本機 HTTP 伺服器（`python -m http.server`）開啟，確認開場動畫約 1.4 秒後消失；印章與頁尾按鈕都能開啟隊伍視窗，四個徽章與五顆切換按鈕顯示正確圖片，且在 320×640、375×812、1280×800 下視窗不需捲動、文字不被截斷。
 
 ## Git 與部署
 

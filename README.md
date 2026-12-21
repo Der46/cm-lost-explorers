@@ -4,4 +4,4 @@ Coin Master「失落探險隊」活動攻略頁：獎勵條、恐龍血量、全
 
 線上版：https://der46.github.io/cm-lost-explorers/
 
-© 2026 大佬群CSL製作
+© 2026 大佬群 製作
