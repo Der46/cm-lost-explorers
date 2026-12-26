@@ -50,6 +50,9 @@ a{color:var(--amber)}
 /* ---------- header ---------- */
 .topbar{position:sticky;top:0;z-index:20;background:rgba(14,33,22,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(242,169,59,.18)}
 .topbar .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.home-link{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;margin-left:-10px;padding:0 10px;border-radius:999px;color:var(--bone);font-weight:700;font-size:.92rem;text-decoration:none;white-space:nowrap;transition:background .2s}
+.home-link:hover{background:rgba(255,255,255,.06)}
+.home-link svg{width:22px;height:22px;flex:none;color:var(--amber)}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:var(--bone);font-family:var(--font-display);font-weight:800;font-size:1.05rem;white-space:nowrap}
 .brand svg{width:34px;height:34px}
 .nav{display:flex;gap:4px;margin-left:auto}
@@ -62,24 +65,26 @@ a{color:var(--amber)}
 .lang select:hover{border-color:var(--amber)}
 .lang-code{display:none}
 .only-s{display:none}
-@media (max-width:900px){.topbar .wrap{gap:10px}.brand span{display:none}.brand{min-width:44px;min-height:44px}.nav{overflow-x:auto;scrollbar-width:none}.nav a{padding:10px 8px}.nav::-webkit-scrollbar{display:none}}
-/* phones: one row, five tabs plus a compact language button */
+@media (max-width:900px){.topbar .wrap{gap:10px}.home-link{position:relative}.home-link span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.brand span{display:none}.brand{min-width:44px;min-height:44px}.nav{overflow-x:auto;scrollbar-width:none}.nav a{flex:none;padding:10px 8px}.nav::-webkit-scrollbar{display:none}}
+@media (max-width:760px){.brand{display:none}.nav{gap:0}.nav a{padding:10px 4px}}
+/* phones: one row, home link, five tabs and a compact language button */
 @media (max-width:600px){
   .only-l{display:none}
   .only-s{display:inline}
   .wrap{width:calc(100% - 24px)}
-  .topbar .wrap{min-height:52px;gap:6px}
-  .brand{display:none}
-  .nav{flex:1;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,auto));justify-content:space-between;gap:0;margin:0}
-  .nav a{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 3px;font-size:.84rem;color:var(--bone)}
-  .lang{flex:none;flex-direction:column;justify-content:center;gap:1px;width:46px;height:44px;border:1px solid var(--fern-line);border-radius:12px;background:var(--fern)}
+  .topbar .wrap{min-height:52px;gap:2px;width:calc(100% - 16px)}
+  .home-link{margin-left:0;padding:0}
+  .nav{flex:1;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(max-content,auto));gap:0;margin:0}
+  .nav a{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 2px;font-size:.84rem;color:var(--bone)}
+  .lang{flex:none;flex-direction:column;justify-content:center;gap:1px;width:46px;height:44px;border:1px solid var(--fern-line);border-radius:999px;background:var(--fern)}
   .lang svg{position:static}
   .lang::after{display:none}
   .lang-code{display:block;font-size:.66rem;font-weight:800;line-height:1.2}
   .lang select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:1rem;padding:0}
   .lang:focus-within{outline:3px solid var(--amber);outline-offset:2px}
 }
-@media (max-width:350px){.nav a{font-size:.74rem;padding:0 1px}}
+@media (max-width:400px){html[lang="es"] .nav a,html[lang="pt"] .nav a{font-size:.74rem}}
+@media (max-width:350px){.topbar .wrap{width:calc(100% - 8px)}.nav a{min-width:0;font-size:.74rem}html[lang="es"] .nav a,html[lang="pt"] .nav a{font-size:.68rem;padding:0 1px}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;isolation:isolate;min-height:min(720px,92vh);display:flex;align-items:flex-end}
@@ -603,6 +608,7 @@ footer .copy{font-family:var(--font-display);font-weight:800;color:var(--bone);f
   <symbol id="i-goldhammer" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#8A5A00"/><path d="M5.5 9l3.5-3.5 4.5 2.2-1.6 1.6 6.2 6.2-2.2 2.2-6.2-6.2-1.6 1.6z" fill="#FFE14D"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -614,6 +620,10 @@ footer .copy{font-family:var(--font-display);font-weight:800;color:var(--bone);f
 
 <header class="topbar">
   <div class="wrap">
+    <a class="home-link" href="https://der46.github.io/coin-schedule/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>
+      <span data-i18n="navHome">首頁</span>
+    </a>
     <a class="brand" href="#top" aria-label="Lost Explorers">
       <svg viewBox="0 0 64 48" aria-hidden="true" style="color:var(--amber)"><use href="#i-dino"/></svg>
       <span data-i18n="title">失落探險隊</span>
@@ -862,7 +872,7 @@ var SCHEDULE=[
 var I18N={
 "zh-Hant":{
  title:"失落探險隊",langLabel:"語言",
- navPrizes:"獎勵",navDinos:"血量",navPlan:"估算",navBets:"下注",navSchedule:"時間表",
+ navHome:"首頁",navPrizes:"獎勵",navDinos:"血量",navPlan:"估算",navBets:"下注",navSchedule:"時間表",
  lead:"Coin Master 限時活動：收集魔藥攻擊恐龍，每擊倒一隻得一面旗，集滿 20 面拿下 80K 旋轉主獎。",
  statDinos:"隻恐龍",statFlags:"面旗幟",statSpins:"主獎旋轉",
  howTitle:"活動怎麼玩",
@@ -890,7 +900,7 @@ var I18N={
 },
 "en":{
  title:"Lost Explorers",langLabel:"Language",
- navPrizes:"Prizes",navDinos:"HP",navPlan:"Plan",navBets:"Bets",navSchedule:"Schedule",
+ navHome:"Home",navPrizes:"Prizes",navDinos:"HP",navPlan:"Plan",navBets:"Bets",navSchedule:"Schedule",
  lead:"A limited-time Coin Master event. Attack dinosaurs with elixirs: each one defeated earns a flag, and 20 flags win the 80K-spin grand prize.",
  statDinos:"dinosaurs",statFlags:"flags",statSpins:"grand-prize spins",
  howTitle:"How it works",
@@ -918,7 +928,7 @@ var I18N={
 },
 "vi":{
  title:"Nhà Thám Hiểm Thất Lạc",langLabel:"Ngôn ngữ",
- navPrizes:"Thưởng",navDinos:"Máu",navPlan:"Đội",navBets:"Cược",navSchedule:"Lịch",
+ navHome:"Trang chủ",navPrizes:"Thưởng",navDinos:"Máu",navPlan:"Đội",navBets:"Cược",navSchedule:"Lịch",
  lead:"Sự kiện giới hạn của Coin Master: dùng thuốc tiên đánh khủng long, mỗi con bị hạ cho một lá cờ, đủ 20 lá nhận giải chính 80K lượt quay.",
  statDinos:"khủng long",statFlags:"lá cờ",statSpins:"lượt quay giải chính",
  howTitle:"Cách chơi",
@@ -946,7 +956,7 @@ var I18N={
 },
 "ja":{
  title:"ロスト・エクスプローラーズ",langLabel:"言語",
- navPrizes:"報酬",navDinos:"HP",navPlan:"試算",navBets:"ベット",navSchedule:"日程",
+ navHome:"ホーム",navPrizes:"報酬",navDinos:"HP",navPlan:"試算",navBets:"ベット",navSchedule:"日程",
  lead:"Coin Masterの期間限定イベント。エリクサーで恐竜を1体倒すごとに旗を1本獲得、20本で80Kスピンのメイン賞品がもらえます。",
  statDinos:"体の恐竜",statFlags:"本の旗",statSpins:"メイン賞品スピン",
  howTitle:"遊び方",
@@ -974,7 +984,7 @@ var I18N={
 },
 "ko":{
  title:"잃어버린 탐험대",langLabel:"언어",
- navPrizes:"보상",navDinos:"체력",navPlan:"예상",navBets:"베팅",navSchedule:"일정",
+ navHome:"홈",navPrizes:"보상",navDinos:"체력",navPlan:"예상",navBets:"베팅",navSchedule:"일정",
  lead:"Coin Master 기간 한정 이벤트. 엘릭서로 공룡을 쓰러뜨릴 때마다 깃발 1개를 얻고, 20개를 모으면 80K 스핀 메인 보상을 받습니다.",
  statDinos:"마리 공룡",statFlags:"개 깃발",statSpins:"메인 보상 스핀",
  howTitle:"진행 방법",
@@ -1002,7 +1012,7 @@ var I18N={
 },
 "th":{
  title:"นักสำรวจที่สาบสูญ",langLabel:"ภาษา",
- navPrizes:"รางวัล",navDinos:"พลังชีวิต",navPlan:"ทีม",navBets:"เดิมพัน",navSchedule:"ตาราง",
+ navHome:"หน้าแรก",navPrizes:"รางวัล",navDinos:"พลังชีวิต",navPlan:"ทีม",navBets:"เดิมพัน",navSchedule:"ตาราง",
  lead:"อีเวนต์จำกัดเวลาของ Coin Master ใช้ยาวิเศษล้มไดโนเสาร์ ล้ม 1 ตัวได้ธง 1 ผืน ครบ 20 ผืนรับรางวัลใหญ่ 80K สปิน",
  statDinos:"ไดโนเสาร์",statFlags:"ธง",statSpins:"สปินรางวัลใหญ่",
  howTitle:"วิธีเล่น",
@@ -1030,7 +1040,7 @@ var I18N={
 },
 "id":{
  title:"Penjelajah yang Hilang",langLabel:"Bahasa",
- navPrizes:"Hadiah",navDinos:"HP",navPlan:"Tim",navBets:"Taruhan",navSchedule:"Jadwal",
+ navHome:"Beranda",navPrizes:"Hadiah",navDinos:"HP",navPlan:"Tim",navBets:"Taruhan",navSchedule:"Jadwal",
  lead:"Event terbatas Coin Master: serang dinosaurus dengan elixir. Tiap dinosaurus kalah memberi satu bendera, dan 20 bendera meraih hadiah utama 80K spin.",
  statDinos:"dinosaurus",statFlags:"bendera",statSpins:"spin hadiah utama",
  howTitle:"Cara bermain",
@@ -1058,7 +1068,7 @@ var I18N={
 },
 "es":{
  title:"Exploradores Perdidos",langLabel:"Idioma",
- navPrizes:"Premios",navDinos:"Vida",navPlan:"Equipo",navBets:"Apuestas",navSchedule:"Horario",
+ navHome:"Inicio",navPrizes:"Premios",navDinos:"Vida",navPlan:"Equipo",navBets:"Apuestas",navSchedule:"Horario",
  lead:"Evento limitado de Coin Master: ataca dinosaurios con elixires. Cada uno derrotado da una bandera y con 20 ganas el premio principal de 80K tiradas.",
  statDinos:"dinosaurios",statFlags:"banderas",statSpins:"tiradas del premio",
  howTitle:"Cómo funciona",
@@ -1086,7 +1096,7 @@ var I18N={
 },
 "pt":{
  title:"Exploradores Perdidos",langLabel:"Idioma",
- navPrizes:"Prêmios",navDinos:"Vida",navPlan:"Equipe",navBets:"Apostas",navSchedule:"Agenda",
+ navHome:"Início",navPrizes:"Prêmios",navDinos:"Vida",navPlan:"Equipe",navBets:"Apostas",navSchedule:"Agenda",
  lead:"Evento limitado do Coin Master: ataque dinossauros com elixires. Cada um derrotado vale uma bandeira, e 20 bandeiras garantem o prêmio principal de 80K giros.",
  statDinos:"dinossauros",statFlags:"bandeiras",statSpins:"giros do prêmio",
  howTitle:"Como funciona",
@@ -1230,10 +1240,18 @@ function $(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
 function ico(id,vb){return '<svg viewBox="'+(vb||"0 0 24 24")+'" aria-hidden="true"><use href="#'+id+'"/></svg>';}
 
+/* language choice shared by all the guide sites on this origin; written only when the user picks one */
+var LANG_KEY="coin999_lang",OLD_LANG_KEY="cm-lost-lang";  // the old key is read-only
+function normLang(c){
+  c=c||"";
+  if(/^zh/i.test(c))return "zh-Hant";
+  if(/^pt/i.test(c))return "pt";
+  return I18N.hasOwnProperty(c)?c:"";
+}
+function storedLang(key){try{return normLang(localStorage.getItem(key));}catch(e){return "";}}
 function pickLang(){
-  var q=new URLSearchParams(location.search).get("lang");
-  if(q&&I18N[q])return q;
-  try{var s=localStorage.getItem("cm-lost-lang");if(s&&I18N[s])return s;}catch(e){}
+  var q=normLang(new URLSearchParams(location.search).get("lang"))||storedLang(LANG_KEY)||storedLang(OLD_LANG_KEY);
+  if(q)return q;
   var navs=navigator.languages||[navigator.language||"zh-Hant"];
   for(var i=0;i<navs.length;i++){var l=(navs[i]||"").toLowerCase();
     if(l.indexOf("zh")===0)return "zh-Hant";
@@ -1470,9 +1488,14 @@ initTeams();
 
 $("langSel").addEventListener("change",function(){
   lang=this.value;
-  try{localStorage.setItem("cm-lost-lang",lang);}catch(e){}
-  var u=new URL(location.href);u.searchParams.set("lang",lang);history.replaceState(null,"",u);
+  try{localStorage.setItem(LANG_KEY,lang);}catch(e){}
+  var u=new URL(location.href);u.searchParams.delete("lang");history.replaceState(null,"",u);
   renderAll();
+});
+// back button: pick up a language chosen on another guide site
+window.addEventListener("pageshow",function(e){
+  var l=e.persisted&&storedLang(LANG_KEY);
+  if(l&&l!==lang){lang=l;$("langSel").value=l;renderAll();}
 });
 // refit on width changes only: on phones the browser toolbar changes the height while scrolling, which would make the page jump
 var lastW=window.innerWidth;
